@@ -1,5 +1,11 @@
 # Phép biến đổi F và phương trình tích phân Volterra
 
+## [Mở giáo trình tương tác trên trình duyệt](https://stoanhoc-07.github.io/fuzzy-transform-volterra/)
+
+Chọn chương từ mục lục của sách để đọc công thức, xoay đồ thị 3D và thử các thanh trượt. Bấm **Sao chép liên kết** ở đầu trang để chia sẻ. [Mở thẳng Chương 4](https://stoanhoc-07.github.io/fuzzy-transform-volterra/chapters/04-f-transform-1d.html).
+
+## Bản Markdown theo chương
+
 Giáo trình tiếng Việt để đọc [Perfilieva, Ziari, Nuraei và Pham (2024)](https://doi.org/10.1016/j.fss.2023.108764). Chọn tên chương để đọc trên GitHub. Chọn **Raw** để lấy văn bản Markdown kèm công thức LaTeX cho AI web. Nếu công cụ không truy cập được URL, tải tệp Raw rồi đính kèm vào cuộc trò chuyện.
 
 **Buổi học về sai số biên.** Đọc [bậc tối ưu](chapters/03-approximation.md#bac-toi-uu), [kiểm tra Lemma 1](chapters/04-f-transform-1d.md#doi-chieu-lemma-1) và [năm bài tự luyện](chapters/04-f-transform-1d.md#tu-luyen-bien) trước khi thử [câu 1.23](chapters/04-f-transform-1d.md#van-dap-123).
