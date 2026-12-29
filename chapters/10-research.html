@@ -419,7 +419,7 @@ d'(t)=d'(0)+\int_0^t d''(s)\,\mathrm ds=0,\qquad d(t)=d(0)+\int_0^t d'(s)\,\math
 <p><span class="theorem-title"><strong>Ví dụ 10.4 (P3 và Example 4 của P24)</strong></span> Với <span class="math inline">\(k=e^{ts}\)</span>, <span class="math inline">\(\lambda=1\)</span>, <span class="math inline">\(u=e^t\)</span>, tích phân là <span class="math inline">\(\int_0^t e^{(t+1)s}\,\mathrm d s=(e^{t(t+1)}-1)/(t+1)\)</span>. Do đó <span class="math inline">\(g(t)=e^t-(e^{t(t+1)}-1)/(t+1)\)</span>. Bảng 3 ghi <span class="math inline">\(n=10,50,100\)</span>. Nếu <span class="math inline">\(n\)</span> đếm cả hai đầu, <span class="math inline">\(t=0{,}5\)</span> không phải nút của bất kỳ lưới nào trong ba lưới đó. Ta đánh giá hàm tái tạo tuyến tính tại các điểm ghi trong bảng.</p>
 </div>
 <p><strong>Kiểm thử độc lập.</strong> Ngoài ba ví dụ, mã chạy <code>linear</code> với <span class="math inline">\(u=e^t-1,g=t\)</span>, <code>square</code> với <span class="math inline">\(u=t^2,g=t^2-t^3/3\)</span>, và <code>zero</code> với <span class="math inline">\(u=g=0\)</span>, đều có <span class="math inline">\(k=\lambda=1\)</span>. Trường hợp cuối phải cho chính xác 0, không tính log của sai số.</p>
-<p>Các mã E2–E4 trong CSV lịch sử tương ứng P1–P3. Hai bài <code>square</code> và <code>zero</code> là kiểm tra bổ sung, không thay P6 và P8. Bảng nguồn riêng có 45 giá trị đã chép từ bài báo (trong gói thực hành).</p>
+<p>Các mã E2–E4 trong CSV lịch sử tương ứng P1–P3. Hai bài <code>square</code> và <code>zero</code> là kiểm tra bổ sung, không thay P6 và P8. Bảng đối chiếu gồm 45 giá trị trích từ bài báo.</p>
 <p>Dùng Gauss–Legendre <span class="math inline">\(q=4\)</span> mỗi sườn, Python và NumPy số thực 64 bit. Cột <strong>F</strong> dùng (3), (10) ở mọi nút. Cột <strong>Biên</strong> thay riêng phép lấy trung bình tại mỗi đầu bằng mẫu điểm, theo từng trục, đúng như <span class="math inline">\(F_h^*\)</span>. Cột <strong>Mẫu</strong> thay mọi trung bình bằng mẫu điểm. Hai cột cuối là thí nghiệm chẩn đoán. Tất cả số dưới đây là sai số tuyệt đối tại <span class="math inline">\(t=0{,}5\)</span>.</p>
 <table class="caption-top table">
 <thead>
@@ -766,7 +766,7 @@ D_N=E_{64}+\frac{e}{8(64N)^2}.
 
 </div>
 <p><strong>Giải thích.</strong> Vì <span class="math inline">\(1/(3\cdot256)&gt;10^{-3}\)</span>, mọi lưới F đã thử đều bị loại. Nyström đạt lần đầu tại <span class="math inline">\(N=32\)</span> với <span class="math inline">\(D_N\approx0{,}00054127\)</span>. Kết luận này giới hạn ở P4, tập lưới và chỉ tiêu sai số đã nêu. Để kết luận về thời gian chạy, cần đo riêng cả quá trình với cùng môi trường.</p>
-<p><a href="../data/p4_tolerance.csv">Tải 16 dòng số liệu</a> và xem chương trình tái lập (trong gói thực hành). Để làm lại, dùng <a href="../chapters/09-complexity.html#thuc-hanh-chi-phi">hướng dẫn thực hành</a>.</p>
+<p><a href="../data/p4_tolerance.csv">Tải 16 dòng số liệu</a>. Để làm lại, dùng <a href="../chapters/09-complexity.html#thuc-hanh-chi-phi">hướng dẫn thực hành</a>.</p>
 <section id="phiếu-ghi-nguồn-cho-một-kết-luận" class="level3">
 <h3 class="anchored" data-anchor-id="phiếu-ghi-nguồn-cho-một-kết-luận">Phiếu ghi nguồn cho một kết luận</h3>
 <p>Khi viết báo cáo, lập một dòng riêng cho mỗi kết luận. Ghi cả giới hạn của điều đã đối chiếu.</p>
