@@ -400,6 +400,7 @@ u-u_h&amp;=(u-R_h\mathbf z_h)+R_h(\mathbf z_h-\mathbf U_h)\\
 \end{aligned}
 \]</span> Áp dụng bất đẳng thức tam giác rồi dùng <span class="math inline">\(\|R_hB_h^{-1}\|\le\|R_h\|\|B_h^{-1}\|_\infty\)</span>.</p>
 </div>
+<p><strong>Đối chiếu hai hệ.</strong> Trong <a href="../chapters/07-operational-matrix.html#he-diem-nut">mô hình điểm nút</a>, ta tích phân trực tiếp <span class="math inline">\(K(t_i,s)A_k(s)\)</span> và dùng mẫu <span class="math inline">\(g(t_i)\)</span>. Dưới đây, dữ liệu đầu vào là các trung bình F của <span class="math inline">\(g\)</span> và <span class="math inline">\(k\)</span>. Với <span class="math inline">\(k=1\)</span> và <span class="math inline">\(\lambda=1\)</span>, cả hai ma trận tích phân đều là <span class="math inline">\(P^T\)</span>. Hãy nhìn vế phải trước khi dùng kết quả của hệ này cho hệ kia.</p>
 </section>
 <section id="sáu-bước-của-phương-pháp" class="level2" data-number="8.2">
 <h2 data-number="8.2" class="anchored" data-anchor-id="sáu-bước-của-phương-pháp"><span class="header-section-number">8.2</span> Sáu bước của phương pháp</h2>
@@ -451,7 +452,7 @@ B_h\mathbf U_h=\mathbf G,\qquad B_h=\mathrm{Id}_n-\lambda M_h.
 <p><span class="theorem-title"><strong>Mệnh đề 8.1 (Điều kiện cần và đủ cho khả nghịch)</strong></span> <span class="math inline">\(B_h\)</span> khả nghịch khi và chỉ khi <span class="math inline">\(1-\lambda h K_{ii}/2\ne0\)</span> với mọi <span class="math inline">\(2\le i\le n\)</span>. Không có điều kiện này tại <span class="math inline">\(i=1\)</span>.</p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Chứng minh</em>. </span>Theo <a href="07-operational-matrix.html#prp-causal" class="quarto-xref">Mệnh đề&nbsp;<span>7.5</span></a>, <span class="math inline">\(B_h=\mathrm{Id}_n-\lambda M_h\)</span> tam giác dưới. Khai triển định thức theo hàng đầu của từng ma trận con còn lại cho <span class="math display">\[
+<p><span class="proof-title"><em>Chứng minh</em>. </span>Theo <a href="07-operational-matrix.html#prp-causal" class="quarto-xref">Mệnh đề&nbsp;<span>7.7</span></a>, <span class="math inline">\(B_h=\mathrm{Id}_n-\lambda M_h\)</span> tam giác dưới. Khai triển định thức theo hàng đầu của từng ma trận con còn lại cho <span class="math display">\[
 \det B_h=\prod_{i=1}^n (1-\lambda K_{ii}p_{ii})
 =1\cdot\prod_{i=2}^n(1-\lambda hK_{ii}/2).
 \]</span> Tích khác 0 khi và chỉ khi từng thừa số khác 0. Hàng đầu có <span class="math inline">\(p_{11}=0\)</span>.</p>

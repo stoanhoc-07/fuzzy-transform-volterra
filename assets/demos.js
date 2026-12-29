@@ -4,6 +4,7 @@
 const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)),fmt=x=>Number(x.toPrecision(5)).toString().replace(".",",");
 const h=["Số khoảng N",2,32,6,1],a=["Điểm a",0,.4,.1,.05],b=["Điểm b",.6,1,.9,.05],m=["Bậc m",0,9,2,1];
 const sets={
+ primitive:["Nguyên hàm của nón trái trên đoạn đầu",["Số đoạn N",2,50,10,1],["Vị trí θ",0,1,.5,.01],["Đơn vị",["Giá trị gốc","Chia cho h"]]],
  halving:["Chia đôi h và so sánh sai số",["Sai số E(h)",["h²","h³","h² (2 + cos(π log₂ h))"]],["Chỉ số j",0,9,0,1]],
  boundary:["Sai số có dấu tại hai biên",["Số đoạn N",2,40,4,1],["Điểm quan sát",["Cố định ở 1/8","Di động ở h/2","Di động ở 1 − h/2","Tự chọn"]],["Điểm tự chọn",0,1,.5,.005]],
  threshold:["Ngưỡng của tỉ số 1000/n",["Tỉ lệ ε",["1 %","3 %","5 %","10 %"]],["Yêu cầu",["Nhỏ hơn","Nhiều nhất"]],["Vị trí j",0,6,3,1]],
@@ -48,6 +49,18 @@ for(const el of document.querySelectorAll("[data-demo]")){
   const [r,s,t]=vals,N=r,H=1/N,lines=[],dots=[];let note="",axis=key==="auxiliary"?"y":"t",xmax=1;
   const line=(name,f,n=240,col=teal,dash="",x0=0,x1=xmax)=>lines.push({name,col,dash,pts:seq(n+1,i=>{let x=x0+(x1-x0)*i/n;return [x,f(x,i)]})});
   const dot=(x,y,col=orange)=>dots.push([x,y,col]);
+  if(key==="primitive"){
+   const scale=t?1:H,phi=u=>scale*u*(1-u/2),interp=u=>scale*u/2;
+   const gap=scale*s*(1-s)/2,mean=scale/4;
+   axis="θ   ·   x = θh";
+   line("Nguyên hàm",phi,120,teal);
+   line("Nội suy",interp,1,orange,"6 3");
+   dot(0,mean,blue);dot(s,phi(s),teal);dot(s,interp(s),orange);
+   Object.assign(el.dataset,{mean,maximum:scale/8,gap});
+   note="h = 1/"+N+". "+(t?"Đã chia các tung độ và sai số cho h. ":"")+
+    "Độ lệch hệ số đầu = "+fmt(mean)+". Sai số nội suy tại θ = "+fmt(s)+
+    " là "+fmt(gap)+". Sai số nội suy lớn nhất = "+fmt(scale/8)+".";
+  }
   if(key==="halving"){
    const a=j=>r===0?1:r===1?2**(-j):2+(-1)**j;
    const ratio=a(s+1)/(4*a(s));
