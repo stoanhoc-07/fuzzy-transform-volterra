@@ -1,0 +1,40 @@
+{
+  "script": "ch02_fig03_pointwise_vs_norm.py",
+  "date": "2026-12-21",
+  "params": {
+    "quick": false,
+    "seed": 12345,
+    "N_default": [
+      10,
+      20,
+      40,
+      80,
+      160,
+      320,
+      640
+    ],
+    "figure": "2.3"
+  },
+  "checks": [
+    [
+      "Diện tích",
+      0.0,
+      1e-12,
+      true
+    ],
+    [
+      "Bậc hàm cố định",
+      1.0993108201517998e-05,
+      0.03,
+      true
+    ]
+  ],
+  "versions": {
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2",
+    "scipy": "1.18.1"
+  },
+  "files": [
+    "ch02_fig03_pointwise_vs_norm.svg"
+  ]
+}

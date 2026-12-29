@@ -1,0 +1,56 @@
+:root{--ink:#192e42;--accent:#07665e;--paper:#fffcf6;--bs-link-color:#075f71}
+body{color:var(--ink);background:#fffefa}
+main{font:1.1rem/1.72 Cambria,Georgia,serif;min-width:0}
+main h1,main h2,main h3,main table,.sidebar,.theorem-title,.proof-title{font-family:"Segoe UI",Arial,sans-serif}
+h1,h2,h3{color:var(--ink);font-weight:650;letter-spacing:-.018em}
+main h1{font-size:clamp(1.65rem,4vw,2.35rem);line-height:1.19}
+main h2{font-size:1.45rem;margin:2.1em 0 .85em;color:#0a5759}
+main h3{font-size:1.18rem}
+.sidebar-title{font-weight:650;line-height:1.3}
+.sidebar-item{padding-bottom:.27rem}
+main a{color:#075d71;text-underline-offset:.17em}
+main table{font-size:.91rem;line-height:1.45}
+main .theorem{background:#edf6f2;border-left:3px solid var(--accent);padding:1em 1.2em;margin:1.25rem 0}
+main .proof{padding-left:1.2rem;border-left:1px solid #a3b9b9}
+main .theorem p:last-child{margin-bottom:0}
+mjx-container[display="true"],.math.display{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.24em 0}
+mjx-container{font-size:103%!important}
+@media(max-width:760px){main .math.inline{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:.04em 0}}
+main table{max-width:100%}
+main :is(td,th) .math.inline mjx-container{max-width:none;overflow:visible}
+main table.table{display:block;overflow-x:auto} main table.table tr>*{padding:.55rem .65rem} main table.table thead{background:#eef5f4}
+main table.table tbody{vertical-align:top}
+@media(max-width:600px){main{font-size:1.02rem}main table{font-size:.81rem}main .theorem{padding:.7rem}main p{overflow-wrap:anywhere}}
+
+.explore{margin:1rem 0 2rem;padding:.7rem 1rem;background:#eff7f5;border:1px solid #b2d8cf;border-radius:.5rem}
+.explore summary{font:600 .96rem/1.5 "Segoe UI",sans-serif;color:#075d56;cursor:pointer}
+.explore iframe{background:white;border:0;margin-top:.65rem;display:block}
+main p>a[href$=".json"]{font: .85rem/1.5 "Segoe UI",sans-serif}
+main figure img{background:white}
+main ol>li{margin-bottom:.55em}
+
+main .theorem{border-radius:0 .45rem .45rem 0;line-height:1.65}
+main [id^="def-"].theorem{background:#eff5fc;border-color:#355f90}
+main [id^="exm-"].theorem{background:#fff5e6;border-color:#a96329}
+main [id^="cor-"].theorem,main [id^="prp-"].theorem,main [id^="lem-"].theorem{background:#f3f2fa;border-color:#6b5394}
+main .theorem .theorem-title{display:block;margin-bottom:.52em;font-size:1.03rem;color:#153950;font-style:normal;font-weight:650}
+main .theorem p,main .proof p{font-style:normal}
+main .proof{padding:.35rem 1rem;margin-bottom:1.4em;border-left:2px solid #a9c7bd}
+main .proof-title{font:600 .98rem "Segoe UI",sans-serif;color:#175849}
+main .lab{font: .94rem/1.48 "Segoe UI",sans-serif;break-inside:avoid;background:#f3f8f8;border:1px solid #b2d3ce;border-radius:.55rem;padding:1rem;margin:1rem 0 1.65rem;color:#183950}
+.lab:empty{display:none}
+.lab strong{display:block;font-size:1.04rem;margin-bottom:.6rem}
+.lab label{display:inline-grid;gap:.22rem;margin:.2rem .95rem .45rem 0;max-width:100%;font-size:.89rem;font-weight:550}
+.lab input{width:8.1rem;accent-color:#08675b;margin:0;cursor:pointer}
+.lab select,.lab button{padding:.25rem .6rem;border-radius:.33rem;border:1px solid #759996;background:white;color:#113f46;font:inherit;max-width:100%;min-width:0;cursor:pointer}
+.lab button{font-size:.9rem;vertical-align:bottom;margin:.1rem 0 .45rem}
+.lab svg,.lab canvas{display:block;width:100%;height:auto;background:#fff;border-radius:.3rem;margin:.55rem 0}
+.lab canvas{height:clamp(285px,48vw,430px);touch-action:none;cursor:grab}
+.lab canvas:active{cursor:grabbing}
+.lab svg text{font:15px "Segoe UI",sans-serif;fill:#17384a}
+.lab output{display:block;font-variant-numeric:tabular-nums;margin:.65rem 0 0}
+.lab small{display:block;margin-top:.56rem}
+.lab .key{display:flex;justify-content:center;flex-wrap:wrap;gap:.55rem 1rem;font-size:.88rem}
+.lab .key span:before{content:"";display:inline-block;width:1.8em;border-top:3px var(--dash) var(--line);vertical-align:middle;margin-right:.45em}
+@media(max-width:600px){main .lab{padding:.55rem}.lab input{width:7.15rem}.lab svg text{font-size:18px}.lab label{margin-right:.55rem}.lab select{width:100%}}
+@media print{.lab label,.lab button,.lab small,iframe{display:none}}

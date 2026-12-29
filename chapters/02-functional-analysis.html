@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="vi" xml:lang="vi"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>2&nbsp; Chuẩn, toán tử bị chặn và chuỗi Neumann – Phép biến đổi F và phương pháp ma trận toán tử cho phương trình tích phân Volterra</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 1em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/03-approximation.html" rel="next">
+<link href="../chapters/01-real-analysis.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-59f75f3c922cc8ef328121b7d170593f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Không tìm thấy kết quả",
+    "search-matching-documents-text": "trang phù hợp",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Xóa",
+    "search-text-placeholder": "Tìm trong sách",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Tìm",
+    "search-label": "Tìm trong sách"
+  }
+}</script>
+
+  
+  <script defer="" src="../assets/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles/textbook.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/02-functional-analysis.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chuẩn, toán tử bị chặn và chuỗi Neumann</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Tìm trong sách" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Phép biến đổi F và phương trình Volterra</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Tìm trong sách"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lời mở đầu</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-real-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Giải tích thực cho bài toán xấp xỉ</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-functional-analysis.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chuẩn, toán tử bị chặn và chuỗi Neumann</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-approximation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Nội suy, hình thang, Gauss–Legendre và thác triển</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-f-transform-1d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Phân hoạch mờ và phép biến đổi F một biến</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-f-transform-2d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Phép biến đổi F hai biến</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-volterra.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Toán tử và phương trình tích phân Volterra</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-operational-matrix.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Ma trận toán tử Volterra</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-convergence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Hệ rời rạc, ổn định và hội tụ</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-complexity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Cầu phương, lập trình và độ phức tạp</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-research.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Tái lập và đọc phản biện</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tài liệu tham khảo</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Phụ lục</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/proof-techniques.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Kỹ thuật chứng minh</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/notation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Ký hiệu và thuật ngữ</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/solutions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Lời giải và gợi ý</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/verification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Hồ sơ kiểm định và tái lập</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/fuzzy-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Số mờ và hệ hai phương trình</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/probability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Xác suất cho thí nghiệm nhiễu</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/module-fm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">G</span>&nbsp; <span class="chapter-title">Từ trung bình đến phép biến đổi F bậc cao</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/module-abel.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">H</span>&nbsp; <span class="chapter-title">Nhân kỳ dị yếu kiểu Abel</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Trong trang này</h2>
+   
+  <ul>
+  <li><a href="#buoi-2-1" id="toc-buoi-2-1" class="nav-link active" data-scroll-target="#buoi-2-1"><span class="header-section-number">2.1</span> Không gian vectơ và không gian hàm</a></li>
+  <li><a href="#ba-cách-đo-một-dãy-hàm" id="toc-ba-cách-đo-một-dãy-hàm" class="nav-link" data-scroll-target="#ba-cách-đo-một-dãy-hàm"><span class="header-section-number">2.2</span> Ba cách đo một dãy hàm</a></li>
+  <li><a href="#chọn-không-gian-cho-sai-số" id="toc-chọn-không-gian-cho-sai-số" class="nav-link" data-scroll-target="#chọn-không-gian-cho-sai-số"><span class="header-section-number">2.3</span> Chọn không gian cho sai số</a></li>
+  <li><a href="#hinh-hoc-hilbert" id="toc-hinh-hoc-hilbert" class="nav-link" data-scroll-target="#hinh-hoc-hilbert"><span class="header-section-number">2.4</span> Tích vô hướng và phép chiếu trực giao</a></li>
+  <li><a href="#buoi-2-2" id="toc-buoi-2-2" class="nav-link" data-scroll-target="#buoi-2-2"><span class="header-section-number">2.5</span> Đo tác động lớn nhất</a></li>
+  <li><a href="#khi-nào-chỉ-cần-thử-hàm-hằng" id="toc-khi-nào-chỉ-cần-thử-hàm-hằng" class="nav-link" data-scroll-target="#khi-nào-chỉ-cần-thử-hàm-hằng"><span class="header-section-number">2.6</span> Khi nào chỉ cần thử hàm hằng?</a></li>
+  <li><a href="#so-sánh-hệ-tam-giác-bằng-ma-trận-không-âm" id="toc-so-sánh-hệ-tam-giác-bằng-ma-trận-không-âm" class="nav-link" data-scroll-target="#so-sánh-hệ-tam-giác-bằng-ma-trận-không-âm"><span class="header-section-number">2.7</span> So sánh hệ tam giác bằng ma trận không âm</a></li>
+  <li><a href="#buoi-2-3" id="toc-buoi-2-3" class="nav-link" data-scroll-target="#buoi-2-3"><span class="header-section-number">2.8</span> Khả nghịch và nhiễu</a>
+  <ul class="collapse">
+  <li><a href="#p4-chuan" id="toc-p4-chuan" class="nav-link" data-scroll-target="#p4-chuan">P4 và chuẩn của phép lấy nguyên hàm</a></li>
+  </ul></li>
+  <li><a href="#điểm-bất-động-và-sự-phụ-thuộc-vào-dữ-liệu" id="toc-điểm-bất-động-và-sự-phụ-thuộc-vào-dữ-liệu" class="nav-link" data-scroll-target="#điểm-bất-động-và-sự-phụ-thuộc-vào-dữ-liệu"><span class="header-section-number">2.9</span> Điểm bất động và sự phụ thuộc vào dữ liệu</a></li>
+  <li><a href="#thứ-tự-các-lượng-từ" id="toc-thứ-tự-các-lượng-từ" class="nav-link" data-scroll-target="#thứ-tự-các-lượng-từ"><span class="header-section-number">2.10</span> Thứ tự các lượng từ</a></li>
+  <li><a href="#bài-tập-cuối-chương" id="toc-bài-tập-cuối-chương" class="nav-link" data-scroll-target="#bài-tập-cuối-chương"><span class="header-section-number">2.11</span> Bài tập cuối chương</a>
+  <ul class="collapse">
+  <li><a href="#củng-cố-và-đọc-bài-báo" id="toc-củng-cố-và-đọc-bài-báo" class="nav-link" data-scroll-target="#củng-cố-và-đọc-bài-báo">Củng cố và đọc bài báo</a></li>
+  <li><a href="#luyen-02" id="toc-luyen-02" class="nav-link" data-scroll-target="#luyen-02">Chuẩn và điểm bất động</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chuẩn, toán tử bị chặn và chuỗi Neumann</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+<div class="book-share"><button type="button" id="share-page"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg> Sao chép liên kết</button> <span role="status"></span></div>
+<style>
+.book-share{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:.65rem 0 1rem;font-size:.88rem}
+#share-page{display:inline-flex;align-items:center;gap:.45rem;padding:.34rem .7rem;border:1px solid #227169;border-radius:.45rem;background:#effaf8;color:#125751;cursor:pointer}
+#share-page:hover{background:#d6efea} @media print{.book-share{display:none}}
+</style>
+<script>
+document.getElementById("share-page").addEventListener("click",async function(){
+ const link=new URL(location.href);link.search="";
+ const status=this.nextElementSibling;
+ try{await navigator.clipboard.writeText(link.href);status.textContent="Đã sao chép";setTimeout(()=>status.textContent="",3500)}
+ catch(e){window.prompt("Sao chép đường dẫn này",link.href)}
+});
+</script></header>
+
+
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Buổi</th>
+<th>Câu hỏi chính</th>
+<th>Tự dựng lại</th>
+<th>Vận dụng</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="#buoi-2-1">1</a></td>
+<td>Chọn chuẩn nào để kiểm soát giá trị tại điểm?</td>
+<td>Dùng dãy đỉnh nhọn phân biệt hai chuẩn.</td>
+<td>Tính chuẩn đều và chuẩn tích phân của <span class="math inline">\(t^m\)</span> trên <span class="math inline">\([0,1]\)</span>.</td>
+</tr>
+<tr class="even">
+<td><a href="#buoi-2-2">2</a></td>
+<td>Khi nào có thể thử riêng hàm hằng?</td>
+<td>Dùng thứ tự để tìm chuẩn toán tử dương.</td>
+<td>Tính chuẩn của <span class="math inline">\(Tf(t)=\int_0^t s f(s)\,\mathrm ds\)</span> trên <span class="math inline">\(C[0,1]\)</span>.</td>
+</tr>
+<tr class="odd">
+<td><a href="#buoi-2-3">3</a></td>
+<td>Nhiễu nguồn đi vào nghiệm ra sao?</td>
+<td>Tính chuẩn nghịch đảo trong P4.</td>
+<td>Thay đoạn đơn vị bằng <span class="math inline">\([0,2]\)</span>.</td>
+</tr>
+</tbody>
+</table>
+<section id="buoi-2-1" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="buoi-2-1"><span class="header-section-number">2.1</span> Không gian vectơ và không gian hàm</h2>
+<div id="def-linear-space" class="theorem definition">
+<p><span class="theorem-title"><strong>Định nghĩa 2.1 (Không gian vectơ, không gian con và hệ sinh)</strong></span> Trong chương này vô hướng là các số thực. Không gian vectơ <span class="math inline">\(X\)</span> là một nhóm giao hoán theo phép cộng, có phần tử không <span class="math inline">\(0_X\)</span>, cùng phép nhân vô hướng thỏa <span class="math display">\[
+\begin{aligned}
+\alpha(x+y)&amp;=\alpha x+\alpha y, &amp;(\alpha+\beta)x&amp;=\alpha x+\beta x,\\
+\alpha(\beta x)&amp;=(\alpha\beta)x, &amp;1x&amp;=x .
+\end{aligned}
+\]</span> Điều kiện nhóm giao hoán có nghĩa là phép cộng kết hợp, giao hoán, có phần tử trung hòa và mỗi phần tử có phần tử đối. Tập <span class="math inline">\(V\subseteq X\)</span> khác rỗng là <strong>không gian con</strong> nếu <span class="math inline">\(\alpha x+\beta y\in V\)</span> với mọi <span class="math inline">\(x,y\in V\)</span> và mọi <span class="math inline">\(\alpha,\beta\in\mathbb R\)</span>.</p>
+<p><strong>Bao tuyến tính</strong> của <span class="math inline">\(v_1,\ldots,v_n\)</span> là <span class="math display">\[
+\operatorname{span}\{v_1,\ldots,v_n\}
+=\left\{\sum_{i=1}^n c_i v_i:c_i\in\mathbb R\right\}.
+\]</span> Hệ <strong>độc lập tuyến tính</strong> nếu <span class="math inline">\(\sum_i c_iv_i=0_X\)</span> kéo theo mọi <span class="math inline">\(c_i=0\)</span>. Một hệ độc lập sinh ra <span class="math inline">\(V\)</span> là một <strong>cơ sở</strong> của <span class="math inline">\(V\)</span>, khi đó <span class="math inline">\(\dim V=n\)</span>.</p>
+</div>
+<p>Trên tập <span class="math inline">\(E\)</span> bất kỳ, <span class="math inline">\(\mathbb R^E\)</span> gồm các hàm <span class="math inline">\(E\to\mathbb R\)</span> với <span class="math inline">\((\alpha f+\beta g)(x)=\alpha f(x)+\beta g(x)\)</span>. Khi <span class="math inline">\(E=[a,b]\)</span>, <span class="math inline">\(C([a,b])\)</span> là không gian con của <span class="math inline">\(\mathbb R^{[a,b]}\)</span>. Tập các hàm <span class="math inline">\(E\to[0,1]\)</span> với <span class="math inline">\(E\ne\varnothing\)</span> không đóng đối với phép cộng vì <span class="math inline">\(1+1=2\)</span>. Tuy vậy, nếu <span class="math inline">\(0\le\theta\le1\)</span> thì <span class="math inline">\((1-\theta)f+\theta g\)</span> vẫn nhận giá trị trong <span class="math inline">\([0,1]\)</span>. Đó là <strong>tính lồi</strong>.</p>
+<p>Trong chương, <span class="math inline">\(I=[a,b]\)</span> với <span class="math inline">\(a&lt;b\)</span>. Trên <span class="math inline">\(C([a,b])\)</span> đặt <span class="math inline">\(\|f\|_\infty=\max_{x\in[a,b]}|f(x)|\)</span>. Cực đại tồn tại theo <a href="01-real-analysis.html#prp-extreme" class="quarto-xref">Mệnh đề&nbsp;<span>1.1</span></a>.</p>
+</section>
+<section id="ba-cách-đo-một-dãy-hàm" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="ba-cách-đo-một-dãy-hàm"><span class="header-section-number">2.2</span> Ba cách đo một dãy hàm</h2>
+<p>Có thể đo độ lớn của một hàm bằng chiều cao lớn nhất, diện tích dưới đồ thị trị tuyệt đối hoặc căn của tích phân bình phương. Các cách đo này cho những khái niệm hội tụ khác nhau.</p>
+<p>Trên đoạn đơn vị, diện tích dưới <span class="math inline">\(t^n\)</span> là <span class="math inline">\(1/(n+1)\)</span>, căn của tích phân bình phương là <span class="math inline">\(1/\sqrt{2n+1}\)</span>, trong khi chiều cao cực đại luôn bằng 1. Bài P24 hỏi về sai số lớn nhất, nên cần kiểm soát cả những đỉnh hẹp.</p>
+<div id="exm-choose-norm" class="theorem example">
+<p><span class="theorem-title"><strong>Ví dụ 2.1 (Một sai số và ba quyết định)</strong></span> Trên <span class="math inline">\([0,1]\)</span>, đặt <span class="math inline">\(e_h(t)=\max(1-t/h,0)\)</span> với <span class="math inline">\(0&lt;h\le1\)</span>. Đổi <span class="math inline">\(t=hx\)</span> trong tích phân cho <span class="math display">\[
+\|e_h\|_\infty=1,\qquad\|e_h\|_1=h/2,\qquad\|e_h\|_2=\sqrt{h/3}.
+\]</span> Nếu phép đo là giá trị tại 0 thì số đo sai 1. Nếu đo tổng tích lũy thì sai nhiều nhất <span class="math inline">\(h/2\)</span>. Trước khi chọn thuật toán cần xác định đại lượng phải bảo toàn.</p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/figs/ch02_fig01_three_norms.svg" class="img-fluid figure-img" style="width:92.0%" alt="Hai chuẩn tích phân của t mũ n tiến về 0, chuẩn cực đại giữ nguyên."></p>
+<figcaption>H2.1 · Hai chuẩn tích phân của t mũ n tiến về 0, chuẩn cực đại giữ nguyên.</figcaption>
+</figure>
+</div>
+<p><a href="../assets/figs/ch02_fig01_three_norms.json">Thông số và kiểm tra H2.1</a></p>
+</section>
+<section id="chọn-không-gian-cho-sai-số" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="chọn-không-gian-cho-sai-số"><span class="header-section-number">2.3</span> Chọn không gian cho sai số</h2>
+<div id="def-banach" class="theorem definition">
+<p><span class="theorem-title"><strong>Định nghĩa 2.2 (Chuẩn, dãy Cauchy và không gian Banach)</strong></span> Trên không gian vectơ thực <span class="math inline">\(X\)</span>, chuẩn là ánh xạ <span class="math inline">\(\|\cdot\|:X\to[0,\infty)\)</span> thỏa với mọi <span class="math inline">\(x,y\in X\)</span>, <span class="math inline">\(\alpha\in\mathbb R\)</span>, <span class="math display">\[
+\begin{aligned}
+\|x\|=0&amp;\iff x=0,\\
+\|\alpha x\|&amp;=|\alpha|\|x\|,\\
+\|x+y\|&amp;\le\|x\|+\|y\|.
+\end{aligned}
+\]</span> Khoảng cách cảm sinh là <span class="math inline">\(d(x,y)=\|x-y\|\)</span>. Dãy <span class="math inline">\((x_n)\)</span> là Cauchy nếu <span class="math display">\[
+\forall\varepsilon&gt;0\ \exists N\ \forall m,n\ge N,\qquad\|x_m-x_n\|&lt;\varepsilon.
+\]</span> Không gian định chuẩn <span class="math inline">\(X\)</span> là Banach nếu mọi dãy Cauchy trong <span class="math inline">\(X\)</span> hội tụ tới một phần tử của <span class="math inline">\(X\)</span>.</p>
+</div>
+<div id="prp-ccomplete" class="theorem proposition">
+<p><span class="theorem-title"><strong>Mệnh đề 2.1 (Tính đầy đủ của không gian hàm liên tục)</strong></span> Không gian <span class="math inline">\(C(I)\)</span> với chuẩn cực đại là Banach.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Chứng minh</em>. </span>Với <span class="math inline">\(f,g\in C(I)\)</span>, <span class="math inline">\(|f(t)+g(t)|\le\|f\|_\infty+\|g\|_\infty\)</span> nên lấy max cho bất đẳng thức tam giác. Tính thuần nhất và tính xác định suy ra từ <span class="math inline">\(|\alpha f(t)|=|\alpha||f(t)|\)</span> và <span class="math inline">\(\max_I|f|=0\iff f\equiv0\)</span>.</p>
+<p>Cho <span class="math inline">\((f_n)\)</span> Cauchy. Theo <a href="01-real-analysis.html#prp-uniform-cauchy" class="quarto-xref">Mệnh đề&nbsp;<span>1.2</span></a>, tồn tại <span class="math inline">\(f:I\to\mathbb R\)</span> sao cho <span class="math inline">\(\|f_n-f\|_\infty\to0\)</span>. Với <span class="math inline">\(x\in I\)</span> cố định, chọn <span class="math inline">\(n\)</span> để <span class="math inline">\(\|f_n-f\|_\infty&lt;\varepsilon/3\)</span>. Do <span class="math inline">\(f_n\)</span> liên tục tại <span class="math inline">\(x\)</span>, tồn tại <span class="math inline">\(\delta&gt;0\)</span> sao cho <span class="math inline">\(|y-x|&lt;\delta\)</span> kéo theo <span class="math display">\[
+\begin{aligned}
+|f(y)-f(x)|&amp;\le |f(y)-f_n(y)|+|f_n(y)-f_n(x)|+|f_n(x)-f(x)|\\
+&amp;\le2\|f-f_n\|_\infty+|f_n(y)-f_n(x)|\\
+&amp;&lt;2\varepsilon/3+\varepsilon/3=\varepsilon.
+\end{aligned}
+\]</span> Suy ra <span class="math inline">\(f\in C(I)\)</span>, hoàn tất chứng minh tính đầy đủ.</p>
+</div>
+<div id="def-lp" class="theorem definition">
+<p><span class="theorem-title"><strong>Định nghĩa 2.3 (Không gian hàm khả tích và đồng nhất hầu khắp nơi)</strong></span> Trên <span class="math inline">\(I=[a,b]\)</span> ta dùng độ đo Lebesgue, trùng với độ dài trên các đoạn. Một tính chất đúng <strong>hầu khắp nơi</strong> nếu tập ngoại lệ có độ đo 0. Một hàm thực <span class="math inline">\(f\)</span> đo được nếu mọi tập <span class="math inline">\(\{x:f(x)&gt;c\}\)</span> đo được với <span class="math inline">\(c\in\mathbb R\)</span>. Với <span class="math inline">\(1\le p&lt;\infty\)</span>, đặt <span class="math display">\[
+L^p(I)=\left\{f\text{ đo được trên }I:\int_I |f|^p&lt;\infty\right\}\big/\!\sim,\qquad
+\|f\|_p=\left(\int_I|f|^p\right)^{1/p},
+\]</span> trong đó <span class="math inline">\(f\sim g\)</span> nếu <span class="math inline">\(f=g\)</span> hầu khắp nơi. Đặt <span class="math inline">\(\|f\|_{L^\infty}=\inf\{M\ge0:|f|\le M\text{ hầu khắp nơi}\}\)</span>. Hai hàm chỉ khác ở một điểm biểu diễn cùng phần tử của <span class="math inline">\(L^p\)</span>, nên phép lấy mẫu điểm không xác định trên lớp tương đương.</p>
+</div>
+<div id="prp-holder" class="theorem proposition">
+<p><span class="theorem-title"><strong>Mệnh đề 2.2 (Bất đẳng thức Hölder)</strong></span> Cho <span class="math inline">\(1\le p,q\le\infty\)</span>, <span class="math inline">\(1/p+1/q=1\)</span> với <span class="math inline">\(1/\infty=0\)</span>. Nếu <span class="math inline">\(f\in L^p(I)\)</span>, <span class="math inline">\(g\in L^q(I)\)</span> thì <span class="math display">\[
+\int_I|fg|\le\|f\|_p\|g\|_q.
+\]</span> Trường hợp <span class="math inline">\(p=q=2\)</span> là bất đẳng thức Cauchy–Schwarz.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Chứng minh</em>. </span>Với <span class="math inline">\(p=1\)</span>, tích phân bất đẳng thức <span class="math inline">\(|fg|\le|f|\|g\|_{L^\infty}\)</span> đúng hầu khắp nơi. Trường hợp <span class="math inline">\(q=1\)</span> tương tự. Xét <span class="math inline">\(1&lt;p&lt;\infty\)</span> và hai chuẩn khác 0. Với <span class="math inline">\(b\ge0\)</span>, hàm <span class="math inline">\(\phi(a)=a^p/p-ab\)</span> trên <span class="math inline">\(a\ge0\)</span> có đạo hàm <span class="math inline">\(\phi'(a)=a^{p-1}-b\)</span> nên <span class="math display">\[
+\phi(a)\ge\phi(b^{1/(p-1)})=-b^q/q
+\quad\Longrightarrow\quad ab\le a^p/p+b^q/q.
+\]</span> Thế <span class="math inline">\(a=|f|/\|f\|_p\)</span>, <span class="math inline">\(b=|g|/\|g\|_q\)</span>, lấy tích phân được <span class="math display">\[
+\frac{\int_I |fg|}{\|f\|_p\|g\|_q}
+\le\frac{\int_I|f|^p}{p\|f\|_p^p}+\frac{\int_I|g|^q}{q\|g\|_q^q}=1.
+\]</span> Nếu một chuẩn bằng 0 thì <span class="math inline">\(fg=0\)</span> hầu khắp nơi.</p>
+</div>
+<div id="lem-minkowski" class="theorem lemma">
+<p><span class="theorem-title"><strong>Bổ đề 2.1 (Bất đẳng thức Minkowski)</strong></span> Nếu <span class="math inline">\(f,g\in L^p([a,b])\)</span>, <span class="math inline">\(1\le p\le\infty\)</span>, thì <span class="math inline">\(\|f+g\|_p\le\|f\|_p+\|g\|_p\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Chứng minh</em>. </span>Với <span class="math inline">\(p=1\)</span> tích phân bất đẳng thức tam giác điểm. Với <span class="math inline">\(p=\infty\)</span> lấy cận trên đúng thiết yếu. Khi <span class="math inline">\(1&lt;p&lt;\infty\)</span>, đặt <span class="math inline">\(u=f+g\)</span>, <span class="math inline">\(q=p/(p-1)\)</span>. Do <span class="math inline">\(|u|^p\le 2^{p-1}(|f|^p+|g|^p)\)</span> theo tính lồi, <span class="math inline">\(u\in L^p\)</span>. Áp dụng <a href="#prp-holder" class="quarto-xref">Mệnh đề&nbsp;<span>2.2</span></a> và <span class="math inline">\((p-1)q=p\)</span>, <span class="math display">\[
+\begin{aligned}
+\|u\|_p^p&amp;\le\int_a^b(|f|+|g|)|u|^{p-1}\\
+&amp;\le(\|f\|_p+\|g\|_p)\left(\int_a^b |u|^{(p-1)q}\right)^{1/q}\\
+&amp;=(\|f\|_p+\|g\|_p)\|u\|_p^{p-1}.
+\end{aligned}
+\]</span> Nếu <span class="math inline">\(\|u\|_p&gt;0\)</span> thì chia cho <span class="math inline">\(\|u\|_p^{p-1}\)</span>. Trường hợp còn lại hiển nhiên.</p>
+</div>
+<div id="prp-complete-lp" class="theorem proposition">
+<p><span class="theorem-title"><strong>Mệnh đề 2.3 (Tính đầy đủ của các không gian khả tích)</strong></span> Với <span class="math inline">\(1\le p\le\infty\)</span>, <span class="math inline">\(L^p([a,b])\)</span> là Banach. Xem Theorem 4.8 <span class="citation" data-cites="brezis2011">[<a href="../references.html#ref-brezis2011" role="doc-biblioref">1</a>, p.&nbsp;93]</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Chứng minh</em>. </span>Cho <span class="math inline">\((f_n)\)</span> Cauchy. Chọn <span class="math inline">\(n_j\)</span> tăng sao cho <span class="math inline">\(\|f_m-f_{n_j}\|_p\le2^{-j}\)</span> với mọi <span class="math inline">\(m\ge n_j\)</span>. Chọn các đại diện đo được và đặt <span class="math inline">\(g_j=|f_{n_{j+1}}-f_{n_j}|\)</span>. Theo <a href="#lem-minkowski" class="quarto-xref">Bổ đề&nbsp;<span>2.1</span></a>, <span class="math display">\[
+\left\|\sum_{j=k}^N g_j\right\|_p\le\sum_{j=k}^N2^{-j}\le2^{1-k}.
+\]</span> Với <span class="math inline">\(p&lt;\infty\)</span>, định lý hội tụ đơn điệu của tích phân Lebesgue cho phép lấy giới hạn dưới dấu tích phân của dãy không âm tăng <span class="math inline">\((\sum_{j=k}^N g_j)^p\)</span>. Vậy <span class="math inline">\(G_k=\sum_{j=k}^\infty g_j\)</span> thỏa <span class="math inline">\(\|G_k\|_p\le2^{1-k}\)</span>. Với <span class="math inline">\(p=\infty\)</span>, bỏ hợp đếm được các tập ngoại lệ của <span class="math inline">\(g_j\le2^{-j}\)</span> rồi cộng trực tiếp cũng được cận ấy.</p>
+<p>Vì <span class="math inline">\(G_1&lt;\infty\)</span> hầu khắp nơi, chuỗi sau hội tụ tuyệt đối hầu khắp nơi, <span class="math display">\[
+f=f_{n_1}+\sum_{j=1}^\infty(f_{n_{j+1}}-f_{n_j}),\qquad
+|f-f_{n_k}|\le G_k .
+\]</span> Suy ra <span class="math inline">\(f\in L^p\)</span> và khi <span class="math inline">\(m\ge n_k\)</span>, <span class="math display">\[
+\|f_m-f\|_p\le\|f_m-f_{n_k}\|_p+\|G_k\|_p
+\le 2^{-k}+2^{1-k}\longrightarrow0 .
+\]</span></p>
+</div>
+<p>Hai lần áp dụng tam giác cho <span class="math inline">\(\big|\|x\|-\|y\|\big|\le\|x-y\|\)</span>. Mọi dãy hội tụ là Cauchy do chèn giới hạn. Trong Banach, nếu <span class="math inline">\(\sum\|x_j\|\)</span> hữu hạn, các tổng riêng là Cauchy bởi chặn đuôi nên <span class="math inline">\(\sum x_j\)</span> hội tụ.</p>
+<p>Đổi chuẩn có thể làm mất tính đầy đủ. Trên <span class="math inline">\([0,1]\)</span>, nối tuyến tính từ 0 tại <span class="math inline">\(1/2\)</span> đến 1 tại <span class="math inline">\(1/2+1/n\)</span>, kéo dài hằng hai bên. Dãy này cách hàm bước <span class="math inline">\(\mathbf1_{(1/2,1]}\)</span> đúng <span class="math inline">\(1/(2n)\)</span> trong chuẩn <span class="math inline">\(L^1\)</span>, nên Cauchy. Một giới hạn liên tục phải bằng 0 hầu khắp nửa trái và 1 hầu khắp nửa phải. Liên tục buộc hai giá trị trên từng khoảng mở, trái với liên tục tại <span class="math inline">\(1/2\)</span>.</p>
+</section>
+<section id="hinh-hoc-hilbert" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="hinh-hoc-hilbert"><span class="header-section-number">2.4</span> Tích vô hướng và phép chiếu trực giao</h2>
+<div id="def-hilbert-space" class="theorem definition">
+<p><span class="theorem-title"><strong>Định nghĩa 2.4 (Không gian tiền Hilbert và Hilbert)</strong></span> <strong>Tích vô hướng</strong> trên không gian thực <span class="math inline">\(H\)</span> là dạng song tuyến tính đối xứng <span class="math inline">\(\langle x,y\rangle\)</span> thỏa <span class="math inline">\(\langle x,x\rangle&gt;0\)</span> với <span class="math inline">\(x\ne0\)</span>. Đặt <span class="math inline">\(\|x\|=\sqrt{\langle x,x\rangle}\)</span>. Hai vectơ <strong>trực giao</strong>, viết <span class="math inline">\(x\perp y\)</span>, khi <span class="math inline">\(\langle x,y\rangle=0\)</span>. Ký hiệu <span class="math inline">\(x\perp V\)</span> nghĩa là <span class="math inline">\(x\perp v\)</span> với mọi <span class="math inline">\(v\in V\)</span>.</p>
+<p>Không gian có tích vô hướng gọi là tiền Hilbert. Nếu đầy đủ theo chuẩn cảm sinh thì gọi là <strong>không gian Hilbert</strong>. Chẳng hạn <span class="math inline">\(L^2([a,b])\)</span> với <span class="math inline">\(\langle f,g\rangle=\int_a^b f(x)g(x)\,\mathrm dx\)</span> là Hilbert bởi <a href="#prp-holder" class="quarto-xref">Mệnh đề&nbsp;<span>2.2</span></a> và <a href="#prp-complete-lp" class="quarto-xref">Mệnh đề&nbsp;<span>2.3</span></a>.</p>
+</div>
+<p>Với <span class="math inline">\(y\ne0\)</span> chọn <span class="math inline">\(t=\langle x,y\rangle/\|y\|^2\)</span>. Khai triển bình phương cho <span class="math display">\[
+0\le\|x-ty\|^2=\|x\|^2-\frac{|\langle x,y\rangle|^2}{\|y\|^2}.
+\]</span> Suy ra <span class="math inline">\(|\langle x,y\rangle|\le\|x\|\|y\|\)</span>, kể cả <span class="math inline">\(y=0\)</span>. Do đó <span class="math inline">\(\|x+y\|^2\le(\|x\|+\|y\|)^2\)</span>, chứng minh bất đẳng thức tam giác cho chuẩn cảm sinh.</p>
+<div id="prp-projection-h" class="theorem proposition">
+<p><span class="theorem-title"><strong>Mệnh đề 2.4 (Xấp xỉ tốt nhất trên không gian con đóng)</strong></span> Cho <span class="math inline">\(V\)</span> là không gian con đóng của không gian Hilbert <span class="math inline">\(H\)</span>. Với mọi <span class="math inline">\(f\in H\)</span> tồn tại duy nhất <span class="math inline">\(v_*\in V\)</span> sao cho <span class="math display">\[
+\|f-v_*\|=\inf_{v\in V}\|f-v\|,\qquad
+v_*\ \text{đạt cực tiểu}\ \Longleftrightarrow\ f-v_*\perp V .
+\]</span> Ký hiệu <span class="math inline">\(P_V f=v_*\)</span>, gọi là hình chiếu trực giao của <span class="math inline">\(f\)</span> lên <span class="math inline">\(V\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Chứng minh</em>. </span>Đặt <span class="math inline">\(d=\inf_{v\in V}\|f-v\|\)</span>. Chọn <span class="math inline">\(v_n\in V\)</span> thỏa <span class="math inline">\(d\le\|f-v_n\|\le d+1/n\)</span>. Vì <span class="math inline">\((v_n+v_m)/2\in V\)</span>, khai triển tích vô hướng cho <span class="math display">\[
+\begin{aligned}
+\|v_n-v_m\|^2
+&amp;=2\|f-v_n\|^2+2\|f-v_m\|^2-4\left\|f-\tfrac{v_n+v_m}2\right\|^2\\
+&amp;\le 2(d+1/n)^2+2(d+1/m)^2-4d^2\longrightarrow0.
+\end{aligned}
+\]</span> Dãy Cauchy hội tụ trong <span class="math inline">\(H\)</span>, và tính đóng cho <span class="math inline">\(v_n\to v_*\in V\)</span>. Tính liên tục của chuẩn cho <span class="math inline">\(\|f-v_*\|=d\)</span>.</p>
+<p>Với <span class="math inline">\(w\in V\)</span> và <span class="math inline">\(t\in\mathbb R\)</span>, <span class="math display">\[
+0\le\|f-v_*-tw\|^2-d^2=t^2\|w\|^2-2t\langle f-v_*,w\rangle.
+\]</span> Đạo hàm theo <span class="math inline">\(t\)</span> tại điểm cực tiểu <span class="math inline">\(0\)</span> cho <span class="math inline">\(\langle f-v_*,w\rangle=0\)</span>. Đảo lại, nếu trực giao thì với mọi <span class="math inline">\(v\in V\)</span>, <span class="math display">\[
+\|f-v\|^2=\|f-v_*\|^2+\|v_*-v\|^2.
+\]</span> Số hạng cuối triệt tiêu đúng khi <span class="math inline">\(v=v_*\)</span>, suy ra tính tối ưu và duy nhất.</p>
+</div>
+<div id="cor-gram-system" class="theorem corollary">
+<p><span class="theorem-title"><strong>Hệ quả 2.1 (Hệ phương trình chuẩn)</strong></span> Cho <span class="math inline">\(v_1,\ldots,v_n\)</span> độc lập tuyến tính trong <span class="math inline">\(H\)</span>. Xấp xỉ tốt nhất <span class="math inline">\(v_*=\sum_j c_jv_j\)</span> trên bao tuyến tính của chúng có hệ số là nghiệm duy nhất của <span class="math inline">\(G\mathbf c=\mathbf b\)</span>, với <span class="math inline">\(G_{ij}=\langle v_j,v_i\rangle\)</span>, <span class="math inline">\(b_i=\langle f,v_i\rangle\)</span>. Ma trận <span class="math inline">\(G\)</span> gọi là <strong>ma trận Gram</strong>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Chứng minh</em>. </span>Điều kiện trực giao cho <span class="math inline">\(0=\langle f-\sum_j c_jv_j,v_i\rangle=b_i-\sum_j G_{ij}c_j\)</span>. Hơn nữa <span class="math display">\[
+\mathbf z^\top G\mathbf z=\left\|\sum_i z_i v_i\right\|^2&gt;0\quad(\mathbf z\ne0).
+\]</span> Vì vậy <span class="math inline">\(G\)</span> khả nghịch. Nghiệm của hệ cho phần dư trực giao với mọi tổ hợp tuyến tính. Đẳng thức Pythagore trong <a href="#prp-projection-h" class="quarto-xref">Mệnh đề&nbsp;<span>2.4</span></a> cho tính tối ưu.</p>
+</div>
+<p><strong>Trường hợp một chiều.</strong> Với <span class="math inline">\(V=\operatorname{span}\{1\}\)</span>, <span class="math inline">\(c=\langle f,1\rangle/\langle1,1\rangle=(b-a)^{-1}\int_a^b f\)</span>. Khi thay độ đo <span class="math inline">\(\mathrm dx\)</span> bằng <span class="math inline">\(A_i(x)\,\mathrm dx\)</span>, ta sẽ thu được thành phần thứ <span class="math inline">\(i\)</span> của phép biến đổi F. Việc ghép nhiều hằng số tối ưu cần một tiêu chuẩn sai số riêng.</p>
+</section>
+<section id="buoi-2-2" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="buoi-2-2"><span class="header-section-number">2.5</span> Đo tác động lớn nhất</h2>
+<div id="def-operator" class="theorem definition">
+<p><span class="theorem-title"><strong>Định nghĩa 2.5 (Toán tử tuyến tính bị chặn)</strong></span> Cho hai không gian định chuẩn <span class="math inline">\(X,Y\)</span>. Ánh xạ <span class="math inline">\(T:X\to Y\)</span> tuyến tính nếu <span class="math inline">\(T(\alpha x+\beta y)=\alpha Tx+\beta Ty\)</span> với mọi <span class="math inline">\(x,y\in X\)</span> và vô hướng <span class="math inline">\(\alpha,\beta\)</span>. Toán tử tuyến tính <span class="math inline">\(T\)</span> bị chặn nếu <span class="math display">\[
+\exists C\ge0\ \forall x\in X,\qquad \|Tx\|_Y\le C\|x\|_X .
+\]</span> Ký hiệu <span class="math inline">\(\mathcal L(X,Y)\)</span> là không gian các toán tử tuyến tính bị chặn và <span class="math inline">\(\|T\|_{X\to Y}=\sup_{\|x\|_X\le1}\|Tx\|_Y\)</span>.</p>
+</div>
+<div id="prp-bounded" class="theorem proposition">
+<p><span class="theorem-title"><strong>Mệnh đề 2.5 (Liên tục tương đương bị chặn)</strong></span> Với <span class="math inline">\(T\)</span> tuyến tính, ba tính chất tương đương là bị chặn, liên tục khắp <span class="math inline">\(X\)</span>, liên tục tại 0. Khi đó <span class="math inline">\(\|T\|\)</span> là hằng số nhỏ nhất có thể dùng trong định nghĩa.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Chứng minh</em>. </span>Nếu <span class="math inline">\(T\)</span> bị chặn thì <span class="math inline">\(\|Tx-Ty\|=\|T(x-y)\|\le C\|x-y\|\)</span>. Do đó <span class="math inline">\(T\)</span> liên tục tại mọi điểm, đặc biệt tại 0.</p>
+<p>Ngược lại, từ tính liên tục tại 0 với <span class="math inline">\(\varepsilon=1\)</span>, chọn <span class="math inline">\(\delta&gt;0\)</span> sao cho <span class="math inline">\(\|y\|&lt;\delta\Rightarrow\|Ty\|&lt;1\)</span>. Với <span class="math inline">\(x\ne0\)</span>, đặt <span class="math inline">\(y=\delta x/(2\|x\|)\)</span>. Khi đó <span class="math display">\[
+\|y\|=\delta/2&lt;\delta,\qquad
+\|Tx\|=\frac{2\|x\|}{\delta}\|Ty\|\le\frac2\delta\|x\|.
+\]</span> Với <span class="math inline">\(x=0\)</span> bất đẳng thức vẫn đúng. Cuối cùng, <span class="math display">\[
+\|Tx\|=\|x\|\left\|T\left(\frac{x}{\|x\|}\right)\right\|\le\|T\|\|x\|\quad(x\ne0),
+\qquad \sup_{\|x\|\le1}\|Tx\|\le C.
+\]</span> Vậy <span class="math inline">\(C_{\min}=\|T\|\)</span>.</p>
+</div>
+<div id="cor-composition" class="theorem corollary">
+<p><span class="theorem-title"><strong>Hệ quả 2.2 (Tích các ánh xạ)</strong></span> Nếu <span class="math inline">\(T\in\mathcal L(X,Y)\)</span>, <span class="math inline">\(S\in\mathcal L(Y,Z)\)</span> thì <span class="math inline">\(ST\in\mathcal L(X,Z)\)</span> và <span class="math inline">\(\|ST\|\le\|S\|\|T\|\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Chứng minh</em>. </span>Tính tuyến tính của <span class="math inline">\(S,T\)</span> cho tính tuyến tính của <span class="math inline">\(ST\)</span>. Hơn nữa <span class="math display">\[
+\|ST\|=\sup_{\|x\|_X\le1}\|S(Tx)\|_Z
+\le\|S\|\sup_{\|x\|_X\le1}\|Tx\|_Y=\|S\|\|T\|.
+\]</span></p>
+</div>
+<p>Lặp bất đẳng thức tích cho <span class="math inline">\(\|T^n\|\le\|T\|^n\)</span> khi <span class="math inline">\(T:X\to X\)</span>.</p>
+<div id="def-compact" class="theorem definition">
+<p><span class="theorem-title"><strong>Định nghĩa 2.6 (Toán tử compact và đồng liên tục)</strong></span> Toán tử compact gửi mỗi dãy bị chặn thành một dãy có dãy con hội tụ. Họ <span class="math inline">\(\mathcal F\subset C(I)\)</span> đồng liên tục đều nếu mỗi <span class="math inline">\(\varepsilon&gt;0\)</span> có cùng một <span class="math inline">\(\delta&gt;0\)</span> phù hợp cho mọi <span class="math inline">\(f\in\mathcal F\)</span> và mọi điểm của <span class="math inline">\(I\)</span>. Toán tử tuyến tính bị chặn có ảnh nằm trong một không gian con hữu hạn chiều là compact theo Bolzano–Weierstrass trong không gian ấy.</p>
+</div>
+<div id="prp-ascoli" class="theorem proposition">
+<p><span class="theorem-title"><strong>Mệnh đề 2.6 (Tiêu chuẩn Arzelà–Ascoli, chiều đủ)</strong></span> Một họ hàm bị chặn đều và đồng liên tục đều trên <span class="math inline">\(I\)</span> có bao đóng compact trong <span class="math inline">\(C(I)\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Chứng minh</em>. </span>Cho <span class="math inline">\((f_n)\subset\mathcal F\)</span> và <span class="math inline">\(\{x_i:i\ge1\}\)</span> trù mật trong <span class="math inline">\(I\)</span>. Vì <span class="math inline">\(\sup_n|f_n(x_i)|\le\sup_{f\in\mathcal F}\|f\|_\infty&lt;\infty\)</span>, trích liên tiếp các dãy con lồng nhau <span class="math inline">\(\{f_n^{(i)}\}_n\)</span> hội tụ tại <span class="math inline">\(x_1,\ldots,x_i\)</span>. Dãy chéo <span class="math inline">\(g_j=f_j^{(j)}\)</span> hội tụ tại mọi <span class="math inline">\(x_i\)</span>.</p>
+<p>Với <span class="math inline">\(\varepsilon&gt;0\)</span>, chọn <span class="math inline">\(\delta\)</span> chung ứng với <span class="math inline">\(\varepsilon/3\)</span> trong điều kiện đồng liên tục. Do <span class="math inline">\(I\)</span> compact, sau khi đánh lại chỉ số, <span class="math display">\[
+I\subseteq\bigcup_{i=1}^r(x_i-\delta,x_i+\delta).
+\]</span> Từ tính Cauchy tại hữu hạn tâm, chọn <span class="math inline">\(N=\max_{i\le r}N_i\)</span> để <span class="math inline">\(j,k\ge N\)</span> kéo theo <span class="math inline">\(\max_{i\le r}|g_j(x_i)-g_k(x_i)|&lt;\varepsilon/3\)</span>. Với mỗi <span class="math inline">\(t\)</span>, chọn <span class="math inline">\(i\)</span> sao cho <span class="math inline">\(|t-x_i|&lt;\delta\)</span>. Khi ấy <span class="math display">\[
+\begin{aligned}
+|g_j(t)-g_k(t)|&amp;\le|g_j(t)-g_j(x_i)|+|g_j(x_i)-g_k(x_i)|\\
+&amp;\quad+|g_k(x_i)-g_k(t)|&lt;\varepsilon.
+\end{aligned}
+\]</span> Lấy supremum và dùng <a href="#prp-ccomplete" class="quarto-xref">Mệnh đề&nbsp;<span>2.1</span></a> suy ra <span class="math inline">\((g_j)\)</span> hội tụ đều. Nếu <span class="math inline">\(f_n\in\overline{\mathcal F}\)</span>, chọn <span class="math inline">\(u_n\in\mathcal F\)</span> với <span class="math inline">\(\|u_n-f_n\|_\infty&lt;1/n\)</span>. Trên dãy con <span class="math inline">\(u_{n_j}\to u\)</span> vừa trích, <span class="math inline">\(\|f_{n_j}-u\|_\infty\le1/n_j+\|u_{n_j}-u\|_\infty\to0\)</span>.</p>
+</div>
+</section>
+<section id="khi-nào-chỉ-cần-thử-hàm-hằng" class="level2" data-number="2.6">
+<h2 data-number="2.6" class="anchored" data-anchor-id="khi-nào-chỉ-cần-thử-hàm-hằng"><span class="header-section-number">2.6</span> Khi nào chỉ cần thử hàm hằng?</h2>
+<div id="def-positive" class="theorem definition">
+<p><span class="theorem-title"><strong>Định nghĩa 2.7 (Toán tử dương)</strong></span> Toán tử tuyến tính <span class="math inline">\(T:C(I)\to C(I)\)</span> là dương nếu <span class="math inline">\(f\ge0\)</span> kéo theo <span class="math inline">\(Tf\ge0\)</span> theo từng điểm. Do <span class="math inline">\(g-f\ge0\)</span> khi <span class="math inline">\(f\le g\)</span>, điều này tương đương bảo toàn thứ tự.</p>
+</div>
+<div id="prp-norm-one" class="theorem proposition">
+<p><span class="theorem-title"><strong>Mệnh đề 2.7 (Thử hàm hằng đơn vị)</strong></span> Với <span class="math inline">\(T\)</span> dương ta có <span class="math inline">\(|Tf|\le T|f|\le\|f\|_\infty T1\)</span> và <span class="math inline">\(\|T\|=\|T1\|_\infty\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Chứng minh</em>. </span>Từ <span class="math inline">\(-|f|\le f\le |f|\le\|f\|_\infty 1\)</span> và tính dương, <span class="math display">\[
+\begin{aligned}
+-T|f|&amp;\le Tf\le T|f|\le\|f\|_\infty T1,\\
+\|Tf\|_\infty&amp;\le\|f\|_\infty\|T1\|_\infty,\\
+\|T\|&amp;=\sup_{\|f\|_\infty\le1}\|Tf\|_\infty\le\|T1\|_\infty.
+\end{aligned}
+\]</span> Chiều ngược lại theo <span class="math inline">\(\|1\|_\infty=1\)</span>. Điều kiện dương là cần cho lập luận này. Chẳng hạn <span class="math inline">\(Tf=f-f(a)\)</span> cho <span class="math inline">\(T1=0\)</span> nhưng <span class="math inline">\(T\ne0\)</span>.</p>
+</div>
+<div id="exm-triangle" class="theorem example">
+<p><span class="theorem-title"><strong>Ví dụ 2.2 (Toán tử tích phân)</strong></span> Với <span class="math inline">\(Vf(t)=\int_a^t f(s)\,\mathrm ds\)</span>, <span class="math inline">\(V1=t-a\)</span>, nên <span class="math inline">\(\|V\|=b-a\)</span>. Trên quả cầu đơn vị, <span class="math inline">\(|Vf(y)-Vf(x)|\le|y-x|\)</span>, vậy lấy <span class="math inline">\(\delta=\varepsilon\)</span> chung cho mọi ảnh. Theo <a href="#prp-ascoli" class="quarto-xref">Mệnh đề&nbsp;<span>2.6</span></a>, <span class="math inline">\(V\)</span> compact. Hai kết luận cần hai phép kiểm tra khác nhau.</p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/figs/ch02_fig02_unit_ball_action.svg" class="img-fluid figure-img" style="width:92.0%" alt="Tám ảnh tích phân nằm giữa hai đường thẳng có độ dốc ±1. Hàm hằng 1 chạm biên trên."></p>
+<figcaption>H2.2 · Tám ảnh tích phân nằm giữa hai đường thẳng có độ dốc ±1. Hàm hằng 1 chạm biên trên.</figcaption>
+</figure>
+</div>
+<p><a href="../assets/figs/ch02_fig02_unit_ball_action.json">Thông số và kiểm tra H2.2</a></p>
+</section>
+<section id="so-sánh-hệ-tam-giác-bằng-ma-trận-không-âm" class="level2" data-number="2.7">
+<h2 data-number="2.7" class="anchored" data-anchor-id="so-sánh-hệ-tam-giác-bằng-ma-trận-không-âm"><span class="header-section-number">2.7</span> So sánh hệ tam giác bằng ma trận không âm</h2>
+<div id="prp-infinity" class="theorem proposition">
+<p><span class="theorem-title"><strong>Mệnh đề 2.8 (Chuẩn ma trận cảm sinh bởi chuẩn max)</strong></span> Với <span class="math inline">\(A=(a_{ij})\in\mathbb R^{m\times n}\)</span>, chuẩn cảm sinh bởi chuẩn max là <span class="math display">\[
+\|A\|_\infty=\max_{1\le i\le m}\sum_{j=1}^n|a_{ij}|.
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Chứng minh</em>. </span>Đặt <span class="math inline">\(R_i=\sum_j|a_{ij}|\)</span> và chọn <span class="math inline">\(i_*\)</span> sao cho <span class="math inline">\(R_{i_*}=\max_i R_i\)</span>. Với <span class="math inline">\(\|x\|_\infty\le1\)</span>, <span class="math display">\[
+|(Ax)_i|=\left|\sum_j a_{ij}x_j\right|\le \sum_j |a_{ij}||x_j|\le R_i\le R_{i_*}.
+\]</span> Chọn <span class="math inline">\(x_j=\operatorname{sgn}(a_{i_*j})\)</span> với <span class="math inline">\(\operatorname{sgn}(0)=0\)</span>. Khi đó <span class="math display">\[
+R_{i_*}=\sum_j a_{i_*j}\operatorname{sgn}(a_{i_*j})=(Ax)_{i_*}\le\|Ax\|_\infty\le\|A\|_\infty .
+\]</span> Hai cận trùng nhau.</p>
+</div>
+<div id="exm-sign" class="theorem example">
+<p><span class="theorem-title"><strong>Ví dụ 2.3 (Vì sao phải lấy trị tuyệt đối trước khi cộng?)</strong></span> Với <span class="math inline">\(A=\left(\begin{smallmatrix}1&amp;-3\\2&amp;1\end{smallmatrix}\right)\)</span>, <span class="math inline">\(\|A\|_\infty=4\)</span>. Vectơ <span class="math inline">\((1,1)^T\)</span> cho ảnh <span class="math inline">\((-2,3)^T\)</span>, còn <span class="math inline">\((1,-1)^T\)</span> cho <span class="math inline">\((4,1)^T\)</span>. Dấu của hàng lớn nhất chỉ ra đầu vào đạt chuẩn.</p>
+</div>
+<div id="lem-majorant" class="theorem lemma">
+<p><span class="theorem-title"><strong>Bổ đề 2.2 (Nguyên lý so sánh tam giác (T7))</strong></span> Cho <span class="math inline">\(N,N'\)</span> tam giác dưới, <span class="math inline">\(|N_{ij}|\le N'_{ij}\)</span>, <span class="math inline">\(N'_{ii}&lt;1\)</span>, <span class="math inline">\(|\mathbf b|\le\mathbf b'\)</span> từng phần tử. Các nghiệm của <span class="math inline">\((\mathrm{Id}-N)\mathbf x=\mathbf b\)</span> và <span class="math inline">\((\mathrm{Id}-N')\mathbf y=\mathbf b'\)</span> thỏa <span class="math inline">\(|\mathbf x|\le \mathbf y\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Chứng minh</em>. </span>Do <span class="math inline">\(1-N_{ii}\ge1-|N_{ii}|\ge1-N'_{ii}&gt;0\)</span>, hai hệ đều khả nghịch. Tại hàng đầu, <span class="math inline">\(|x_1|\le b'_1/(1-N'_{11})=y_1\)</span>. Giả sử <span class="math inline">\(|x_j|\le y_j\)</span> với <span class="math inline">\(j&lt;i\)</span>. Khi đó <span class="math display">\[
+\begin{aligned}
+(1-N'_{ii})|x_i|&amp;\le(1-N_{ii})|x_i|\\
+&amp;=\left|b_i+\sum_{j&lt;i}N_{ij}x_j\right|\\
+&amp;\le |b_i|+\sum_{j&lt;i}|N_{ij}|\,|x_j|\\
+&amp;\le b'_i+\sum_{j&lt;i}N'_{ij}y_j=(1-N'_{ii})y_i.
+\end{aligned}
+\]</span> Chia cho <span class="math inline">\(1-N'_{ii}\)</span> hoàn tất quy nạp. Lấy <span class="math inline">\(\mathbf b=0\)</span> và <span class="math inline">\(\mathbf b'=\mathbf e_k\)</span> với từng <span class="math inline">\(k\)</span>, suy ra <span class="math inline">\((\mathrm{Id}-N')^{-1}\mathbf e_k\ge0\)</span>. Mọi cột của nghịch đảo đều không âm.</p>
+</div>
+</section>
+<section id="buoi-2-3" class="level2" data-number="2.8">
+<h2 data-number="2.8" class="anchored" data-anchor-id="buoi-2-3"><span class="header-section-number">2.8</span> Khả nghịch và nhiễu</h2>
+<div id="def-inverse" class="theorem definition">
+<p><span class="theorem-title"><strong>Định nghĩa 2.8 (Nghịch đảo hai phía)</strong></span> Nếu <span class="math inline">\(A:X\to Y\)</span>, ta gọi <span class="math inline">\(B:Y\to X\)</span> là nghịch đảo khi <span class="math inline">\(BA=\mathrm{Id}_X\)</span> và <span class="math inline">\(AB=\mathrm{Id}_Y\)</span>. Đẳng thức thứ nhất buộc <span class="math inline">\(A\)</span> đơn ánh. Đẳng thức thứ hai buộc <span class="math inline">\(A\)</span> toàn ánh. Khi chỉ biết một trong hai cần kiểm tra đẳng thức còn lại.</p>
+</div>
+<div id="thm-neumann" class="theorem">
+<p><span class="theorem-title"><strong>Định lý 2.1 (Chuỗi Neumann)</strong></span> Cho <span class="math inline">\(X\)</span> Banach và <span class="math inline">\(T:X\to X\)</span> tuyến tính bị chặn. Nếu <span class="math inline">\(\sum_{j\ge0}\|T^j\|&lt;\infty\)</span> thì <span class="math inline">\(\mathrm{Id}-T\)</span> khả nghịch và nghịch đảo là <span class="math inline">\(\sum_{j\ge0}T^j\)</span> theo chuẩn toán tử. Nếu <span class="math inline">\(\|T\|\le q&lt;1\)</span> thì sau hạng <span class="math inline">\(m\)</span>, đuôi có chuẩn không quá <span class="math inline">\(q^{m+1}/(1-q)\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Chứng minh</em>. </span>Đặt <span class="math inline">\(S_m=\sum_{j=0}^m T^j\)</span>, <span class="math inline">\(T^0=\mathrm{Id}\)</span>. Với <span class="math inline">\(n&gt;m\)</span>, <span class="math display">\[
+\begin{aligned}
+\|(S_n-S_m)x\|&amp;\le\sum_{j=m+1}^{n}\|T^j x\|\\
+&amp;\le\|x\|\sum_{j=m+1}^\infty\|T^j\|.
+\end{aligned}
+\]</span> Do <span class="math inline">\(X\)</span> đầy đủ, <span class="math inline">\(Sx=\lim_{n\to\infty}S_nx\)</span> tồn tại. Lấy giới hạn trong các tổ hợp tuyến tính và trong <span class="math inline">\(\|S_n x\|\le(\sum_{j\ge0}\|T^j\|)\|x\|\)</span> cho <span class="math inline">\(S\in\mathcal L(X,X)\)</span>. Từ cận đuôi, <span class="math display">\[
+\|S-S_m\|\le \sum_{j=m+1}^\infty\|T^j\|\longrightarrow0 .
+\]</span> Hai phép nhân đều rút gọn được vì các lũy thừa của <span class="math inline">\(T\)</span> giao hoán với <span class="math inline">\(T\)</span>, <span class="math display">\[
+\begin{aligned}
+(\mathrm{Id}-T)S_m=S_m(\mathrm{Id}-T)\\
+&amp;=\sum_{j=0}^m T^j-\sum_{j=1}^{m+1}T^j\\
+&amp;=\mathrm{Id}-T^{m+1}.
+\end{aligned}
+\]</span> Theo <a href="#cor-composition" class="quarto-xref">Hệ quả&nbsp;<span>2.2</span></a>, <span class="math inline">\(\|(\mathrm{Id}-T)(S-S_m)\|\le(1+\|T\|)\|S-S_m\|\to0\)</span>, và tương tự với tích bên phải. Vì <span class="math inline">\(\|T^{m+1}\|\to0\)</span>, <span class="math inline">\(S\)</span> là nghịch đảo hai phía. Khi <span class="math inline">\(\|T\|\le q&lt;1\)</span>, ta có <span class="math display">\[
+\|S-S_m\|\le\sum_{j=m+1}^\infty q^j=q^{m+1}/(1-q).
+\]</span></p>
+</div>
+<p><strong>Thử trên hình.</strong> Thử <span class="math inline">\(q=-0{,}8\)</span> rồi <span class="math inline">\(q=0{,}8\)</span>. Vì sao hai cận đuôi giống nhau dù đường đi của tổng riêng khác hẳn nhau?</p>
+<p><strong>Dự đoán.</strong> Khi hệ số âm, tổng riêng tiếp theo nằm ở phía nào của giới hạn?</p>
+<div class="lab" data-demo="neumann">
+
+</div>
+<p><strong>Giải thích.</strong> Xét dấu của <span class="math inline">\(q^{m+1}/(1-q)\)</span>.</p>
+<div id="lem-inverse-noise" class="theorem lemma">
+<p><span class="theorem-title"><strong>Bổ đề 2.3 (Nhiễu của toán tử khả nghịch)</strong></span> Cho <span class="math inline">\(A,A_h:X\to Y\)</span> tuyến tính bị chặn giữa hai không gian Banach. Nếu <span class="math inline">\(A\)</span> có nghịch đảo bị chặn và <span class="math inline">\(E=A^{-1}(A_h-A)\)</span> thỏa <span class="math inline">\(\|E\|&lt;1\)</span>, thì <span class="math inline">\(A_h=A(\mathrm{Id}+E)\)</span> và <span class="math display">\[
+\|A_h^{-1}\|\le\frac{\|A^{-1}\|}{1-\|E\|},\qquad
+\|x_h-x\|\le\|A_h^{-1}\|\|b_h-A_hx\|
+\]</span> khi <span class="math inline">\(A_hx_h=b_h\)</span> và <span class="math inline">\(x\in X\)</span> bất kỳ.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Chứng minh</em>. </span>Ta có <span class="math inline">\(AE=A_h-A\)</span>, do đó <span class="math inline">\(A_h=A(\mathrm{Id}+E)\)</span>. Theo <a href="#thm-neumann" class="quarto-xref">Định lý&nbsp;<span>2.1</span></a> cho <span class="math inline">\(-E\)</span>, <span class="math display">\[
+\begin{aligned}
+A_h^{-1}&amp;=(\mathrm{Id}+E)^{-1}A^{-1}=\sum_{j=0}^{\infty}(-E)^j A^{-1},\\
+\|A_h^{-1}\|&amp;\le\sum_{j=0}^{\infty}\|E\|^j\|A^{-1}\|\\
+=\frac{\|A^{-1}\|}{1-\|E\|}.
+\end{aligned}
+\]</span> Mặt khác, <span class="math inline">\(A_h(x_h-x)=b_h-A_h x\)</span>. Nhân trái với <span class="math inline">\(A_h^{-1}\)</span> rồi lấy chuẩn được <span class="math display">\[
+\|x_h-x\|=\|A_h^{-1}(b_h-A_hx)\|\le\|A_h^{-1}\|\|b_h-A_hx\|.
+\]</span></p>
+</div>
+<section id="p4-chuan" class="level3">
+<h3 class="anchored" data-anchor-id="p4-chuan">P4 và chuẩn của phép lấy nguyên hàm</h3>
+<p>Nếu đặt <span class="math inline">\(Vf(t)=\int_0^t f(s)\,\mathrm ds\)</span>, bài toán P4 trở thành <span class="math inline">\((\mathrm{Id}-V)u=g\)</span> với <span class="math inline">\(g(t)=t\)</span>. Để biết một sai lệch nhỏ trong <span class="math inline">\(g\)</span> có thể bị khuếch đại bao nhiêu, cần tính chuẩn nghịch đảo. Tại sao tiêu chuẩn <span class="math inline">\(\|V\|&lt;1\)</span> lại bỏ sót ví dụ này?</p>
+<p><strong>Tìm ý tưởng.</strong> Phép tích phân bảo toàn thứ tự. Thử hàm hằng <span class="math inline">\(\mathbf1\)</span> ở mỗi lần lặp để vừa có cận trên vừa tìm được hàm đạt cận.</p>
+<div id="prp-v-powers" class="theorem proposition">
+<p><span class="theorem-title"><strong>Mệnh đề 2.9 (Hệ số khuếch đại chính xác trên đoạn đơn vị)</strong></span> Trên <span class="math inline">\(C[0,1]\)</span> với chuẩn cực đại, <span class="math inline">\(\|V^m\|=1/m!\)</span> với mọi số nguyên <span class="math inline">\(m\ge0\)</span> và <span class="math inline">\(\|(\mathrm{Id}-V)^{-1}\|=e\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Chứng minh</em>. </span>Với <span class="math inline">\(m=0\)</span>, <span class="math inline">\(V^0=\mathrm{Id}\)</span>. Từ <span class="math inline">\(V^m\mathbf1(t)=t^m/m!\)</span> suy ra <span class="math display">\[
+V^{m+1}\mathbf1(t)=\int_0^t\frac{s^m}{m!}\,\mathrm ds=\frac{t^{m+1}}{(m+1)!}.
+\]</span> Nếu <span class="math inline">\(\|f\|_\infty\le1\)</span> thì <span class="math inline">\(-V^m\mathbf1\le V^mf\le V^m\mathbf1\)</span>. Lấy chuẩn và thử <span class="math inline">\(f=\mathbf1\)</span> cho đẳng thức. Tuy <span class="math inline">\(\|V\|=1\)</span>, chuỗi <span class="math inline">\(\sum_m\|V^m\|=e\)</span> hội tụ. Theo <a href="#thm-neumann" class="quarto-xref">Định lý&nbsp;<span>2.1</span></a>, <span class="math inline">\(S=(\mathrm{Id}-V)^{-1}=\sum_{m=0}^\infty V^m\)</span> nên <span class="math inline">\(\|S\|\le e\)</span>. Mặt khác <span class="math inline">\(S\mathbf1(t)=e^t\)</span>, suy ra <span class="math inline">\(\|S\|\ge e\)</span>.</p>
+</div>
+<p>Với hai nguồn <span class="math inline">\(g,\widetilde g\)</span>, tuyến tính cho <span class="math inline">\(\|\widetilde u-u\|_\infty\le e\|\widetilde g-g\|_\infty\)</span>. Nhiễu hằng <span class="math inline">\(\widetilde g-g=\eta\)</span> cho hiệu nghiệm <span class="math inline">\(\eta e^t\)</span>, đạt cận. <a href="../chapters/06-volterra.html#p4-chuoi">Chương 6</a> sẽ dùng lại chính <span class="math inline">\(V\)</span> để tìm nghiệm.</p>
+</section>
+</section>
+<section id="điểm-bất-động-và-sự-phụ-thuộc-vào-dữ-liệu" class="level2" data-number="2.9">
+<h2 data-number="2.9" class="anchored" data-anchor-id="điểm-bất-động-và-sự-phụ-thuộc-vào-dữ-liệu"><span class="header-section-number">2.9</span> Điểm bất động và sự phụ thuộc vào dữ liệu</h2>
+<div id="thm-contraction" class="theorem">
+<p><span class="theorem-title"><strong>Định lý 2.2 (Nguyên lý co Banach)</strong></span> Trên không gian metric đầy đủ khác rỗng, nếu <span class="math inline">\(T:X\to X\)</span> thỏa <span class="math inline">\(d(Tx,Ty)\le qd(x,y)\)</span> với <span class="math inline">\(0\le q&lt;1\)</span>, thì <span class="math inline">\(T\)</span> có duy nhất một điểm bất động <span class="math inline">\(x^*\)</span>. Với <span class="math inline">\(x_{j+1}=Tx_j\)</span> và <span class="math inline">\(x_0\)</span> bất kỳ, <span class="math display">\[
+d(x_j,x^*)\le\frac{q^j}{1-q}d(x_1,x_0).
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Chứng minh</em>. </span>Quy nạp từ tính co cho <span class="math inline">\(d(x_{j+1},x_j)\le q^j d(x_1,x_0)\)</span>. Với <span class="math inline">\(m&gt;n\)</span>, <span class="math display">\[
+\begin{aligned}
+d(x_m,x_n)&amp;\le\sum_{j=n}^{m-1}d(x_{j+1},x_j)\\
+&amp;\le q^n\frac{1-q^{m-n}}{1-q}\,d(x_1,x_0)\\
+&amp;\le\frac{q^n}{1-q}d(x_1,x_0)\longrightarrow0.
+\end{aligned}
+\]</span> Do <span class="math inline">\(X\)</span> đầy đủ, tồn tại <span class="math inline">\(x^*\)</span> với <span class="math inline">\(x_n\to x^*\)</span>. Cho <span class="math inline">\(m\to\infty\)</span> trong cận trên thu được ước lượng sai số. Hơn nữa <span class="math display">\[
+d(Tx^*,x^*)\le q\,d(x^*,x_n)+d(x_{n+1},x^*)\to0 .
+\]</span> Vậy <span class="math inline">\(Tx^*=x^*\)</span>. Nếu <span class="math inline">\(Ty=y\)</span> thì <span class="math inline">\(0\le d(x^*,y)=d(Tx^*,Ty)\le qd(x^*,y)\)</span>. Do <span class="math inline">\(1-q&gt;0\)</span> nên <span class="math inline">\(d(x^*,y)=0\)</span>.</p>
+</div>
+<p><strong>Thử trên hình.</strong> Theo dõi dãy lặp <span class="math inline">\(x_{m+1}=1+qx_m\)</span>, <span class="math inline">\(x_0=1\)</span>. Đặt <span class="math inline">\(q\)</span> gần 1 để thấy vì sao cận cần mẫu <span class="math inline">\(1-|q|\)</span>.</p>
+<p><strong>Dự đoán.</strong> Đổi dấu <span class="math inline">\(q\)</span> nhưng giữ độ lớn có đổi tốc độ co không?</p>
+<div class="lab" data-demo="contraction">
+
+</div>
+<p><strong>Giải thích.</strong> So tỉ số hai khoảng cách liên tiếp với trị tuyệt đối của <span class="math inline">\(q\)</span>.</p>
+<p>Cho <span class="math inline">\(u=g+Ru\)</span>, <span class="math inline">\(u_n=g_n+R_nu_n\)</span> trên cùng không gian. Đặt <span class="math inline">\(\rho=\|(\mathrm{Id}-R)^{-1}\|\)</span> và <span class="math inline">\(\varepsilon_n=\|R_n-R\|\)</span>. Nếu <span class="math inline">\(\rho\varepsilon_n&lt;1\)</span>, trừ hai phương trình và nhóm theo <span class="math inline">\(\mathrm{Id}-R_n\)</span> cho <span class="math display">\[
+\|u-u_n\|\le\frac{\rho}{1-\rho\varepsilon_n}
+(\|g-g_n\|+\|(R-R_n)u\|).
+\]</span> Ở Chương 8, ta chứng minh ổn định riêng trên không gian vectơ vì kích thước hệ thay đổi theo lưới.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/figs/ch02_fig04_neumann_series.svg" class="img-fluid figure-img" style="width:92.0%" alt="Các tổng riêng cho bài toán cos tiến nhanh hơn cận hình học. Chương 6 sẽ giải thích mẫu số giai thừa."></p>
+<figcaption>H2.4 · Các tổng riêng cho bài toán cos tiến nhanh hơn cận hình học. Chương 6 sẽ giải thích mẫu số giai thừa.</figcaption>
+</figure>
+</div>
+<p><a href="../assets/figs/ch02_fig04_neumann_series.json">Thông số và kiểm tra H2.4</a></p>
+</section>
+<section id="thứ-tự-các-lượng-từ" class="level2" data-number="2.10">
+<h2 data-number="2.10" class="anchored" data-anchor-id="thứ-tự-các-lượng-từ"><span class="header-section-number">2.10</span> Thứ tự các lượng từ</h2>
+<div id="def-oplimit" class="theorem definition">
+<p><span class="theorem-title"><strong>Định nghĩa 2.9 (Hội tụ mạnh và hội tụ chuẩn)</strong></span> Hội tụ điểm của hàm cho phép <span class="math inline">\(N\)</span> phụ thuộc <span class="math inline">\(t\)</span>. Hội tụ đều đòi cùng <span class="math inline">\(N\)</span> cho mọi <span class="math inline">\(t\)</span>. Ví dụ <span class="math inline">\(t^m\)</span> trên <span class="math inline">\([0,1]\)</span> có giới hạn điểm gián đoạn tại 1, nên không thể hội tụ đều. Hội tụ mạnh của toán tử đòi <span class="math inline">\(\|(T_h-T)f\|\to0\)</span> cho từng <span class="math inline">\(f\)</span> cố định. Hội tụ chuẩn còn đòi cùng <span class="math inline">\(h_0(\varepsilon)\)</span> cho mọi <span class="math inline">\(f\)</span> trong quả cầu đơn vị.</p>
+</div>
+<p><strong>Thử trên hình.</strong> Giảm <span class="math inline">\(h\)</span>. Hãy so sánh độ chênh ở hai điểm <span class="math inline">\(0,h\)</span> đối với một hàm cố định và đối với hàm phụ thuộc lưới.</p>
+<p><strong>Dự đoán.</strong> Khi <span class="math inline">\(h\)</span> giảm, đường nào vẫn biến thiên một đơn vị trên đoạn đầu?</p>
+<div class="lab" data-lab="2">
+
+</div>
+<p><strong>Giải thích.</strong> Chỉ ra hàm nào phải thay đổi cùng <span class="math inline">\(h\)</span> để đạt cận.</p>
+<p>Xét <span class="math inline">\(D_h f=f(h)-f(0)\)</span> trên <span class="math inline">\([0,1]\)</span>. Liên tục cho <span class="math inline">\(D_h f\to0\)</span> với <span class="math inline">\(f\)</span> cố định. Nhưng <span class="math inline">\(f_h(t)=\min(t/h,1)\)</span> có chuẩn 1 và <span class="math inline">\(D_h f_h=1\)</span>. Thậm chí <span class="math inline">\(2f_h-1\)</span> cho 2, cận trên từ tam giác. Vậy <span class="math inline">\(\|D_h\|=2\)</span>.</p>
+<p>Lấy <span class="math inline">\(I_n f\)</span> là đường gấp khúc nối các mẫu trên lưới đều. Mỗi đoạn là trung bình lồi của hai mẫu nên <span class="math inline">\(\|f-I_nf\|\le\omega_f(h)\)</span>. Do đó <span class="math inline">\(VI_n\to V\)</span> mạnh. Nhưng hàm răng cưa <span class="math inline">\(u_n\)</span> bằng 0 tại các nút, bằng 1 tại mọi trung điểm, affine giữa các điểm liên tiếp, có <span class="math inline">\(I_nu_n=0\)</span> và diện tích <span class="math inline">\(1/2\)</span> trên đoạn đơn vị. Suy ra <span class="math inline">\(\|V-VI_n\|\ge1/2\)</span>. Hội tụ chuẩn luôn kéo theo hội tụ mạnh bởi <span class="math inline">\(\|(T_n-T)f\|\le\|T_n-T\|\|f\|\)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/figs/ch02_fig03_pointwise_vs_norm.svg" class="img-fluid figure-img" style="width:92.0%" alt="Hai hàm thử cho kết quả khác nhau. Răng cưa tùy lưới giữ sai số ½, còn sai số tích phân của cos cố định giảm."></p>
+<figcaption>H2.3 · Hai hàm thử cho kết quả khác nhau. Răng cưa tùy lưới giữ sai số ½, còn sai số tích phân của cos cố định giảm.</figcaption>
+</figure>
+</div>
+<p><a href="../assets/figs/ch02_fig03_pointwise_vs_norm.json">Thông số và kiểm tra H2.3</a></p>
+<div id="prp-density" class="theorem proposition">
+<p><span class="theorem-title"><strong>Mệnh đề 2.10 (Mở rộng hội tụ từ một tập trù mật)</strong></span> Cho <span class="math inline">\(T_h,T\in\mathcal L(X,Y)\)</span>, <span class="math inline">\(\sup_h\|T_h\|\le C&lt;\infty\)</span> và <span class="math inline">\(D\subset X\)</span> trù mật. Nếu <span class="math inline">\(T_hv\to Tv\)</span> với mọi <span class="math inline">\(v\in D\)</span> thì <span class="math inline">\(T_hf\to Tf\)</span> với mọi <span class="math inline">\(f\in X\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Chứng minh</em>. </span>Với <span class="math inline">\(\varepsilon&gt;0\)</span> và <span class="math inline">\(f\in X\)</span>, chọn <span class="math inline">\(v\in D\)</span> sao cho <span class="math inline">\(\|f-v\|&lt;\varepsilon/[2(1+C+\|T\|)]\)</span>. Giữ <span class="math inline">\(v\)</span> cố định, chọn <span class="math inline">\(h_0\)</span> để <span class="math inline">\(0&lt;h&lt;h_0\)</span> kéo theo <span class="math inline">\(\|(T_h-T)v\|&lt;\varepsilon/2\)</span>. Khi đó <span class="math display">\[
+\begin{aligned}
+\|(T_h-T)f\|&amp;\le\|T_h(f-v)\|+\|(T_h-T)v\|+\|T(v-f)\|\\
+&amp;\le(C+\|T\|)\|f-v\|+\|(T_h-T)v\|&lt;\varepsilon.
+\end{aligned}
+\]</span> Vì <span class="math inline">\(f\)</span> tùy ý, ta có hội tụ mạnh trên <span class="math inline">\(X\)</span>.</p>
+</div>
+</section>
+<section id="bài-tập-cuối-chương" class="level2" data-number="2.11">
+<h2 data-number="2.11" class="anchored" data-anchor-id="bài-tập-cuối-chương"><span class="header-section-number">2.11</span> Bài tập cuối chương</h2>
+<section id="củng-cố-và-đọc-bài-báo" class="level3">
+<h3 class="anchored" data-anchor-id="củng-cố-và-đọc-bài-báo">Củng cố và đọc bài báo</h3>
+<ol type="1">
+<li><p>Tính chuẩn <span class="math inline">\(Tf(t)=\int_0^t sf(s)\,\mathrm d s\)</span> trên <span class="math inline">\(C[0,1]\)</span>. Hãy tìm hàm đạt chuẩn.</p></li>
+<li><p>Chứng minh <span class="math inline">\(V\)</span> compact bằng ước lượng trực tiếp trên quả cầu đơn vị. Vì sao điều này chưa cho tốc độ trong (23)?</p></li>
+<li><p>Đọc H2.3 theo chiều giảm <span class="math inline">\(h\)</span>. Giải thích vì sao không thể thay <span class="math inline">\(\|f''\|_\infty\)</span> bằng một hằng chung cho <span class="math inline">\(\|f\|_\infty\le1\)</span>. Đọc Theorem 1, 3, 4 của <span class="citation" data-cites="perfilieva2024volterra">[<a href="../references.html#ref-perfilieva2024volterra" role="doc-biblioref">2</a>]</span>, phân loại (23), (36), (51) theo đối tượng được lấy supremum.</p></li>
+<li><p>Tính <span class="math inline">\(\|t^m\|_1,\|t^m\|_2\)</span> trên <span class="math inline">\([0,1]\)</span>, <span class="math inline">\(m\ge1\)</span>.</p></li>
+<li><p>Tính chuẩn của phép lấy giá trị <span class="math inline">\(f\mapsto f(a)\)</span> trên <span class="math inline">\(C(I)\)</span>.</p></li>
+<li><p>Tính chuẩn cực đại cảm sinh của ma trận có hai hàng <span class="math inline">\((1,-2)\)</span> và <span class="math inline">\((0,2)\)</span>.</p></li>
+<li><p><strong>Tự dẫn xuất.</strong> Vì sao <span class="math inline">\(T\)</span> tuyến tính dương trên <span class="math inline">\(C(I)\)</span> có chuẩn <span class="math inline">\(\|T1\|\)</span>?</p></li>
+<li><p>Cho ví dụ <span class="math inline">\(T1=0\)</span> nhưng <span class="math inline">\(T\ne0\)</span>.</p></li>
+<li><p>Chứng minh <span class="math inline">\(\|AB\|\le\|A\|\|B\|\)</span> cho hai toán tử bị chặn ghép được.</p></li>
+<li><p>Nếu <span class="math inline">\(\|A\|\le1/3\)</span>, chặn đuôi chuỗi Neumann sau số hạng <span class="math inline">\(A^4\)</span>.</p></li>
+<li><p>So sánh nghiệm <span class="math inline">\(x_1=-1,x_2=2-x_1/2\)</span> với hệ lấy trị tuyệt đối các dữ liệu.</p></li>
+<li><p>Chứng minh hội tụ theo chuẩn toán tử kéo theo hội tụ trên từng hàm cố định.</p></li>
+<li><p>Tìm chuẩn của <span class="math inline">\(T_mf=f(1/m)-f(0)\)</span> trên <span class="math inline">\(C[0,1]\)</span>. Ảnh từng hàm có hội tụ không?</p></li>
+<li><p>Từ <span class="math inline">\(\|B^{-1}\|=4\)</span>, <span class="math inline">\(\|\delta B\|\le0{,}1\)</span>, chặn chuẩn nghịch đảo mới.</p></li>
+</ol>
+<p><a href="../appendices/solutions.html#toan-tu">Đối chiếu bài 1–14</a></p>
+</section>
+<section id="luyen-02" class="level3">
+<h3 class="anchored" data-anchor-id="luyen-02">Chuẩn và điểm bất động</h3>
+<ol start="15" type="1">
+<li><strong>Chọn chuẩn.</strong> Trên <span class="math inline">\([0,1]\)</span> đặt <span class="math inline">\(v_h(t)=h\max(1-t/h,0)\)</span>. Tính ba chuẩn và bậc tương ứng.</li>
+<li><strong>Đầu vào xấu nhất.</strong> Với hai hàng của <span class="math inline">\(A\)</span> là <span class="math inline">\((2,-1,2)\)</span> và <span class="math inline">\((-1,3,-4)\)</span>, tìm chuẩn max cảm sinh và mọi vectơ thực chuẩn 1 đạt chuẩn đó.</li>
+<li><strong>Điểm bất động.</strong> Cho <span class="math inline">\(T(x)=1-x/2\)</span>, <span class="math inline">\(x_0=1\)</span>. Tính ba lần lặp, nghiệm và cận ở bước ba.</li>
+<li><strong>Hội tụ mạnh.</strong> Với <span class="math inline">\(T_h f=h^{-1}\int_0^h f(s)\,\mathrm ds-f(0)\)</span>, chứng minh <span class="math inline">\(T_h f\to0\)</span> cho từng <span class="math inline">\(f\in C[0,1]\)</span> nhưng <span class="math inline">\(\|T_h\|=2\)</span>.</li>
+<li><strong>Nghịch đảo không cần co.</strong> Tìm ma trận <span class="math inline">\(T\)</span> có chuẩn max bằng 3 nhưng chuỗi Neumann dừng sau hai số hạng.</li>
+<li><strong>Hình chiếu.</strong> Xấp xỉ <span class="math inline">\(x^2\)</span> trên <span class="math inline">\([0,1]\)</span> bởi <span class="math inline">\(c_0+c_1x\)</span> theo chuẩn <span class="math inline">\(L^2\)</span>. Viết hệ Gram và tính bình phương sai số nhỏ nhất.</li>
+<li><strong>Hai tích vô hướng.</strong> Chiếu <span class="math inline">\(x\)</span> lên các hàm hằng trong <span class="math inline">\(L^2([0,1])\)</span> và trong <span class="math inline">\(L^2([0,1],2x\,\mathrm dx)\)</span>. So sánh kết quả.</li>
+<li><strong>Không gian con.</strong> Chứng minh <span class="math inline">\(V=\{f\in C([0,1]):f(0)=0\}\)</span> đóng theo chuẩn đều. Tính khoảng cách từ hàm 1 đến <span class="math inline">\(V\)</span> và cho hai xấp xỉ tốt nhất khác nhau.</li>
+</ol>
+<p><a href="../appendices/solutions.html#loi-02">Đối chiếu bài 15–22</a></p>
+
+
+<div id="refs" class="references csl-bib-body" data-entry-spacing="1" role="list" style="display: none">
+<div id="ref-brezis2011" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">H. Brezis. Functional Analysis, <span>Sobolev</span> Spaces and Partial Differential Equations. Springer, 2011. <a href="https://doi.org/10.1007/978-0-387-70914-7">https://doi.org/10.1007/978-0-387-70914-7</a>.</div>
+</div>
+<div id="ref-perfilieva2024volterra" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">I. Perfilieva, S. Ziari, R. Nuraei, và T. M. T. Pham. <span>F-transform</span> utility in the operational-matrix approach to the <span>Volterra</span> integral equation. <em>Fuzzy Sets and Systems</em>, <strong>475</strong>, 2024, 108764. <a href="https://doi.org/10.1016/j.fss.2023.108764">https://doi.org/10.1016/j.fss.2023.108764</a>.</div>
+</div>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/01-real-analysis.html" class="pagination-link" aria-label="Giải tích thực cho bài toán xấp xỉ">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Giải tích thực cho bài toán xấp xỉ</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/03-approximation.html" class="pagination-link" aria-label="Nội suy, hình thang, Gauss–Legendre và thác triển">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Nội suy, hình thang, Gauss–Legendre và thác triển</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<script src="../assets/data.js" defer=""></script>
+<script src="../assets/lab.js" defer=""></script>
+<script src="../assets/demos.js" defer=""></script>
+<script src="../assets/surfaces.js" defer=""></script>
+
+
+
+
+</body></html>

@@ -1,0 +1,40 @@
+{
+  "script": "ch10_fig04_noise_rms.py",
+  "date": "2026-12-21",
+  "params": {
+    "quick": false,
+    "seed": 12345,
+    "N_default": [
+      10,
+      20,
+      40,
+      80,
+      160,
+      320,
+      640
+    ],
+    "figure": "10.4"
+  },
+  "checks": [
+    [
+      "RMS Trung bình",
+      0.03535534935517115,
+      0.05,
+      true
+    ],
+    [
+      "RMS Mẫu",
+      0.018977014449866325,
+      0.05,
+      true
+    ]
+  ],
+  "versions": {
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2",
+    "scipy": "1.18.1"
+  },
+  "files": [
+    "ch10_fig04_noise_rms.svg"
+  ]
+}

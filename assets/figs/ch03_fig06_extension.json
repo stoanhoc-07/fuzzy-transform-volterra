@@ -1,0 +1,46 @@
+{
+  "script": "ch03_fig06_extension.py",
+  "date": "2026-12-21",
+  "params": {
+    "quick": false,
+    "seed": 12345,
+    "N_default": [
+      10,
+      20,
+      40,
+      80,
+      160,
+      320,
+      640
+    ],
+    "figure": "3.6"
+  },
+  "checks": [
+    [
+      "Ghép đạo hàm",
+      0.0,
+      1e-12,
+      true
+    ],
+    [
+      "Ghép đạo hàm",
+      1.232595164407831e-32,
+      1e-12,
+      true
+    ],
+    [
+      "Ghép đạo hàm",
+      0.0,
+      1e-12,
+      true
+    ]
+  ],
+  "versions": {
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2",
+    "scipy": "1.18.1"
+  },
+  "files": [
+    "ch03_fig06_extension.svg"
+  ]
+}

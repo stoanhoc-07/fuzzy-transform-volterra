@@ -1,0 +1,88 @@
+{
+  "script": "ch01_fig02_pointwise_vs_uniform.py",
+  "date": "2026-12-21",
+  "params": {
+    "quick": false,
+    "seed": 12345,
+    "N_default": [
+      10,
+      20,
+      40,
+      80,
+      160,
+      320,
+      640
+    ],
+    "figure": "1.2"
+  },
+  "checks": [
+    [
+      "Đỉnh",
+      0.0,
+      1e-12,
+      true
+    ],
+    [
+      "Giới hạn trái tại 1",
+      1.1102230246251565e-16,
+      1e-12,
+      true
+    ],
+    [
+      "Đỉnh",
+      0.0,
+      1e-12,
+      true
+    ],
+    [
+      "Giới hạn trái tại 1",
+      2.220446049250313e-16,
+      1e-12,
+      true
+    ],
+    [
+      "Đỉnh",
+      0.0,
+      1e-12,
+      true
+    ],
+    [
+      "Giới hạn trái tại 1",
+      5.551115123125783e-16,
+      1e-12,
+      true
+    ],
+    [
+      "Đỉnh",
+      0.0,
+      1e-12,
+      true
+    ],
+    [
+      "Giới hạn trái tại 1",
+      2.220446049250313e-15,
+      1e-12,
+      true
+    ],
+    [
+      "Đỉnh",
+      0.0,
+      1e-12,
+      true
+    ],
+    [
+      "Giới hạn trái tại 1",
+      8.881784197001252e-15,
+      1e-12,
+      true
+    ]
+  ],
+  "versions": {
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2",
+    "scipy": "1.18.1"
+  },
+  "files": [
+    "ch01_fig02_pointwise_vs_uniform.svg"
+  ]
+}

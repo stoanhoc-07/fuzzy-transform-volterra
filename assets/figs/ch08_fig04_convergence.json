@@ -1,0 +1,46 @@
+{
+  "script": "ch08_fig04_convergence.py",
+  "date": "2026-12-21",
+  "params": {
+    "quick": false,
+    "seed": 12345,
+    "N_default": [
+      10,
+      20,
+      40,
+      80,
+      160,
+      320,
+      640
+    ],
+    "figure": "8.4"
+  },
+  "checks": [
+    [
+      "Bậc quan sát",
+      0.0002784975320154759,
+      0.15,
+      true
+    ],
+    [
+      "Bậc quan sát",
+      0.012760269328680351,
+      0.15,
+      true
+    ],
+    [
+      "Bậc quan sát",
+      0.006182408557006136,
+      0.15,
+      true
+    ]
+  ],
+  "versions": {
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2",
+    "scipy": "1.18.1"
+  },
+  "files": [
+    "ch08_fig04_convergence.svg"
+  ]
+}

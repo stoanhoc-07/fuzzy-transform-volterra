@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="vi" xml:lang="vi"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Phụ lục B — Ký hiệu và thuật ngữ – Phép biến đổi F và phương pháp ma trận toán tử cho phương trình tích phân Volterra</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../appendices/solutions.html" rel="next">
+<link href="../appendices/proof-techniques.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-59f75f3c922cc8ef328121b7d170593f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Không tìm thấy kết quả",
+    "search-matching-documents-text": "trang phù hợp",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Xóa",
+    "search-text-placeholder": "Tìm trong sách",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Tìm",
+    "search-label": "Tìm trong sách"
+  }
+}</script>
+
+  
+  <script defer="" src="../assets/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles/textbook.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../appendices/proof-techniques.html">Phụ lục</a></li><li class="breadcrumb-item"><a href="../appendices/notation.html"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Ký hiệu và thuật ngữ</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Tìm trong sách" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Phép biến đổi F và phương trình Volterra</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Tìm trong sách"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lời mở đầu</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-real-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Giải tích thực cho bài toán xấp xỉ</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-functional-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chuẩn, toán tử bị chặn và chuỗi Neumann</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-approximation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Nội suy, hình thang, Gauss–Legendre và thác triển</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-f-transform-1d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Phân hoạch mờ và phép biến đổi F một biến</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-f-transform-2d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Phép biến đổi F hai biến</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-volterra.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Toán tử và phương trình tích phân Volterra</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-operational-matrix.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Ma trận toán tử Volterra</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-convergence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Hệ rời rạc, ổn định và hội tụ</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-complexity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Cầu phương, lập trình và độ phức tạp</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-research.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Tái lập và đọc phản biện</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tài liệu tham khảo</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Phụ lục</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/proof-techniques.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Kỹ thuật chứng minh</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/notation.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Ký hiệu và thuật ngữ</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/solutions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Lời giải và gợi ý</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/verification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Hồ sơ kiểm định và tái lập</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/fuzzy-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Số mờ và hệ hai phương trình</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/probability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Xác suất cho thí nghiệm nhiễu</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/module-fm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">G</span>&nbsp; <span class="chapter-title">Từ trung bình đến phép biến đổi F bậc cao</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/module-abel.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">H</span>&nbsp; <span class="chapter-title">Nhân kỳ dị yếu kiểu Abel</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Trong trang này</h2>
+   
+  <ul>
+  <li><a href="#tu-dien-tap" id="toc-tu-dien-tap" class="nav-link active" data-scroll-target="#tu-dien-tap"><span class="header-section-number">B.1</span> Tập hợp và ánh xạ</a></li>
+  <li><a href="#tu-dien-ham" id="toc-tu-dien-ham" class="nav-link" data-scroll-target="#tu-dien-ham"><span class="header-section-number">B.2</span> Hàm, không gian và toán tử</a></li>
+  <li><a href="#tu-dien-p06" id="toc-tu-dien-p06" class="nav-link" data-scroll-target="#tu-dien-p06"><span class="header-section-number">B.3</span> Đọc ký hiệu của Perfilieva (2006)</a></li>
+  <li><a href="#ký-hiệu-cho-bài-toán-volterra-p24" id="toc-ký-hiệu-cho-bài-toán-volterra-p24" class="nav-link" data-scroll-target="#ký-hiệu-cho-bài-toán-volterra-p24"><span class="header-section-number">B.4</span> Ký hiệu cho bài toán Volterra (P24)</a></li>
+  <li><a href="#thuật-ngữ" id="toc-thuật-ngữ" class="nav-link" data-scroll-target="#thuật-ngữ"><span class="header-section-number">B.5</span> Thuật ngữ</a></li>
+  <li><a href="#các-ký-hiệu-dùng-khi-thực-nghiệm" id="toc-các-ký-hiệu-dùng-khi-thực-nghiệm" class="nav-link" data-scroll-target="#các-ký-hiệu-dùng-khi-thực-nghiệm"><span class="header-section-number">B.6</span> Các ký hiệu dùng khi thực nghiệm</a></li>
+  <li><a href="#đổi-chỉ-số-khi-đọc-các-tài-liệu" id="toc-đổi-chỉ-số-khi-đọc-các-tài-liệu" class="nav-link" data-scroll-target="#đổi-chỉ-số-khi-đọc-các-tài-liệu"><span class="header-section-number">B.7</span> Đổi chỉ số khi đọc các tài liệu</a></li>
+  <li><a href="#ký-hiệu-trong-so-sánh-chi-phí" id="toc-ký-hiệu-trong-so-sánh-chi-phí" class="nav-link" data-scroll-target="#ký-hiệu-trong-so-sánh-chi-phí"><span class="header-section-number">B.8</span> Ký hiệu trong so sánh chi phí</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../appendices/proof-techniques.html">Phụ lục</a></li><li class="breadcrumb-item"><a href="../appendices/notation.html"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Ký hiệu và thuật ngữ</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Phụ lục B — Ký hiệu và thuật ngữ</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+<div class="book-share"><button type="button" id="share-page"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg> Sao chép liên kết</button> <span role="status"></span></div>
+<style>
+.book-share{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:.65rem 0 1rem;font-size:.88rem}
+#share-page{display:inline-flex;align-items:center;gap:.45rem;padding:.34rem .7rem;border:1px solid #227169;border-radius:.45rem;background:#effaf8;color:#125751;cursor:pointer}
+#share-page:hover{background:#d6efea} @media print{.book-share{display:none}}
+</style>
+<script>
+document.getElementById("share-page").addEventListener("click",async function(){
+ const link=new URL(location.href);link.search="";
+ const status=this.nextElementSibling;
+ try{await navigator.clipboard.writeText(link.href);status.textContent="Đã sao chép";setTimeout(()=>status.textContent="",3500)}
+ catch(e){window.prompt("Sao chép đường dẫn này",link.href)}
+});
+</script></header>
+
+
+<section id="tu-dien-tap" class="level2" data-number="B.1">
+<h2 data-number="B.1" class="anchored" data-anchor-id="tu-dien-tap"><span class="header-section-number">B.1</span> Tập hợp và ánh xạ</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ký hiệu</th>
+<th>Cách đọc và ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(U\)</span></td>
+<td>Tập nền (<em>universe of discourse</em>) gồm các đối tượng được xét</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\varnothing\)</span>, <span class="math inline">\(x\in E\)</span>, <span class="math inline">\(x\notin E\)</span></td>
+<td>Tập rỗng, phần tử thuộc hoặc không thuộc <span class="math inline">\(E\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(E\subseteq U\)</span>, <span class="math inline">\(U\setminus E\)</span></td>
+<td>Tập con, phần bù của <span class="math inline">\(E\)</span> trong <span class="math inline">\(U\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(E\cap B\)</span>, <span class="math inline">\(E\cup B\)</span>, <span class="math inline">\(E\times B\)</span></td>
+<td>Giao, hợp, tích Descartes gồm các cặp có thứ tự</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathcal P(U)\)</span>, <span class="math inline">\(\mathbf 1_E\)</span></td>
+<td>Tập tất cả các tập con và hàm chỉ thị của <span class="math inline">\(E\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(Y^X\)</span>, <span class="math inline">\(f:X\to Y\)</span>, <span class="math inline">\(x\mapsto f(x)\)</span></td>
+<td>Tập các ánh xạ, một ánh xạ và ảnh của phần tử</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(f(E)\)</span>, <span class="math inline">\(f^{-1}(B)\)</span>, <span class="math inline">\(f\vert_E\)</span>, <span class="math inline">\(g\circ f\)</span></td>
+<td>Ảnh, nghịch ảnh, hạn chế, hợp hai ánh xạ</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\forall\)</span>, <span class="math inline">\(\exists\)</span>, <span class="math inline">\(\exists!\)</span>, <span class="math inline">\(\implies\)</span>, <span class="math inline">\(\iff\)</span></td>
+<td>Với mọi, tồn tại, tồn tại duy nhất, kéo theo, khi và chỉ khi</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\([a,b]\)</span>, <span class="math inline">\((a,b)\)</span>, <span class="math inline">\([a,b)\)</span>, <span class="math inline">\((a,b]\)</span></td>
+<td>Đoạn, khoảng mở và hai nửa khoảng, với <span class="math inline">\(a&lt;b\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\overline E^{\,X}\)</span>, <span class="math inline">\(B_X(x,r)\)</span></td>
+<td>Bao đóng trong <span class="math inline">\(X\)</span> và quả cầu mở tâm <span class="math inline">\(x\)</span> bán kính <span class="math inline">\(r\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\sup E\)</span>, <span class="math inline">\(\inf E\)</span>, <span class="math inline">\(\max E\)</span>, <span class="math inline">\(\min E\)</span></td>
+<td>Cận trên đúng, cận dưới đúng, phần tử lớn nhất, phần tử nhỏ nhất</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="tu-dien-ham" class="level2" data-number="B.2">
+<h2 data-number="B.2" class="anchored" data-anchor-id="tu-dien-ham"><span class="header-section-number">B.2</span> Hàm, không gian và toán tử</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ký hiệu</th>
+<th>Tên gọi và quy ước</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(C([a,b])\)</span>, <span class="math inline">\(C^r([a,b])\)</span></td>
+<td>Không gian các hàm thực liên tục, hoặc có đạo hàm liên tục đến cấp <span class="math inline">\(r\)</span>, lấy một phía ở biên</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(L^p([a,b])\)</span>, <span class="math inline">\(L^2([a,b],A_i\,\mathrm dx)\)</span></td>
+<td>Không gian các lớp hàm khả tích lũy thừa <span class="math inline">\(p\)</span> với <span class="math inline">\(1\le p&lt;\infty\)</span> và trường hợp bình phương có trọng số</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\langle f,g\rangle_2\)</span>, <span class="math inline">\(f\perp V\)</span></td>
+<td>Tích vô hướng <span class="math inline">\(\int_a^b fg\)</span>, trực giao với mọi phần tử của <span class="math inline">\(V\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\operatorname{span}\{v_i\}\)</span>, <span class="math inline">\(\dim V\)</span></td>
+<td>Bao tuyến tính của một họ, số chiều của không gian</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathcal L(X,Y)\)</span>, <span class="math inline">\(\mathrm{Id}_X\)</span></td>
+<td>Không gian các toán tử tuyến tính bị chặn từ <span class="math inline">\(X\)</span> đến <span class="math inline">\(Y\)</span>, ánh xạ đồng nhất trên <span class="math inline">\(X\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\ker T\)</span>, <span class="math inline">\(\operatorname{Im}T\)</span></td>
+<td>Hạt nhân <span class="math inline">\(\{x:Tx=0\}\)</span> và ảnh <span class="math inline">\(T(X)\)</span> của toán tử</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(E(f,V)_X\)</span>, <span class="math inline">\(P_V\)</span></td>
+<td>Khoảng cách từ <span class="math inline">\(f\)</span> đến tập <span class="math inline">\(V\)</span> theo chuẩn <span class="math inline">\(X\)</span>, phép chiếu trực giao lên không gian con đóng <span class="math inline">\(V\)</span> của không gian Hilbert</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\omega_f(\delta)\)</span>, <span class="math inline">\(\omega_f(\delta,\eta)\)</span></td>
+<td>Môđun liên tục theo một biến và theo từng biến của hàm hai biến</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathcal P=(x_i)\)</span>, <span class="math inline">\(h_i\)</span>, <span class="math inline">\(H\)</span></td>
+<td>Phép chia đoạn, độ dài <span class="math inline">\(x_{i+1}-x_i\)</span>, độ mịn <span class="math inline">\(\max_i h_i\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\Pi_{\mathcal P}\)</span>, <span class="math inline">\(S_h\)</span></td>
+<td>Toán tử nội suy trên phép chia, không gian hàm liên tục affine từng đoạn trên phép chia đều</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\delta_{ij}\)</span>, <span class="math inline">\(\mathbf c^\top\)</span>, <span class="math inline">\(\operatorname{diag}(d_i)\)</span></td>
+<td>Ký hiệu Kronecker bằng 1 khi <span class="math inline">\(i=j\)</span> và 0 khi <span class="math inline">\(i\ne j\)</span>, chuyển vị, ma trận đường chéo</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="tu-dien-p06" class="level2" data-number="B.3">
+<h2 data-number="B.3" class="anchored" data-anchor-id="tu-dien-p06"><span class="header-section-number">B.3</span> Đọc ký hiệu của Perfilieva (2006)</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ký hiệu trong sách</th>
+<th>Tên gọi và đối chiếu</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\mathcal F(U)=[0,1]^U\)</span>, <span class="math inline">\(A(x)=\mu_A(x)\)</span></td>
+<td>Các tập mờ trên <span class="math inline">\(U\)</span> và mức thuộc của <span class="math inline">\(x\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\operatorname{hgt}A\)</span>, <span class="math inline">\(\operatorname{core}A\)</span></td>
+<td>Độ cao <span class="math inline">\(\sup_x A(x)\)</span> và lõi <span class="math inline">\(\{A=1\}\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(A_\alpha\)</span>, <span class="math inline">\(A_\alpha^+\)</span></td>
+<td>Lát cắt <span class="math inline">\(\{A\ge\alpha\}\)</span> và lát cắt mạnh <span class="math inline">\(\{A&gt;\alpha\}\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(A_0^+\)</span>, <span class="math inline">\(\operatorname{supp}_U A\)</span></td>
+<td>Miền dương và bao đóng của nó trong <span class="math inline">\(U\)</span> khi đã có mêtric</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathcal A\)</span>, <span class="math inline">\(x_i\)</span>, <span class="math inline">\(A_i\)</span></td>
+<td>Họ hàm cơ sở, điểm chia thứ <span class="math inline">\(i\)</span>, hàm cơ sở thứ <span class="math inline">\(i\)</span> theo Definition 1</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(F_{\mathcal A}f\)</span>, <span class="math inline">\(F_i[f]\)</span></td>
+<td>Bộ hệ số P06 viết <span class="math inline">\(F_n[f]\)</span> trong (5), thành phần thứ <span class="math inline">\(i\)</span> trong (4)</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(V_{\mathcal A}\)</span>, <span class="math inline">\(Q_{\mathcal A}f\)</span></td>
+<td>Không gian <span class="math inline">\(FT(A_1,\ldots,A_n)\)</span> ở (16), hàm <span class="math inline">\(f_{F,n}\)</span> ở (13)</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(P=\{p_j\}\)</span>, <span class="math inline">\(a_{ij}\)</span>, <span class="math inline">\(d_i\)</span></td>
+<td>Tập mẫu, mức thuộc <span class="math inline">\(A_i(p_j)\)</span>, tổng <span class="math inline">\(\sum_j a_{ij}\)</span> của một hàng</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(F_i^P\)</span>, <span class="math inline">\(\widehat y_j\)</span></td>
+<td>Thành phần rời rạc (21) và giá trị tái tạo (23)</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\wedge,\vee,*,\Rightarrow\)</span></td>
+<td>Min, max, phép nhân trên dàn và phép dư liên hợp trong §5</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(F^\uparrow,F^\downarrow\)</span>, <span class="math inline">\(\mathbf Q^\uparrow,\mathbf Q^\downarrow\)</span></td>
+<td>Hai phép biến đổi trên dàn và hai vectơ tái tạo ở §§5–6</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ký hiệu phụ thuộc ngữ cảnh.</strong> Trong <span class="math inline">\(A_\alpha\)</span> chỉ số là mức cắt, còn trong <span class="math inline">\((A_i)_{i=1}^n\)</span> chỉ số là số thứ tự hàm. Ký hiệu <span class="math inline">\(A_0(z)\)</span> ở phần hàm sinh chỉ hàm mẫu tại gốc, phân biệt với lát cắt <span class="math inline">\(A_0=U\)</span>. Trong chương rời rạc, <span class="math inline">\(P\)</span> là tập điểm quan sát. Từ Chương 7, <span class="math inline">\(P\)</span> là ma trận tích phân. Tập nền <span class="math inline">\(U\)</span> khác vectơ hệ số <span class="math inline">\(\mathbf U_h\)</span>.</p>
+<p>Xem <a href="../chapters/04-f-transform-1d.html#p06-map">bảng đối chiếu từng mục P06</a> và <a href="../chapters/05-f-transform-2d.html#ft-hinh-chu-nhat">phép biến đổi hai biến</a>.</p>
+</section>
+<section id="ký-hiệu-cho-bài-toán-volterra-p24" class="level2" data-number="B.4">
+<h2 data-number="B.4" class="anchored" data-anchor-id="ký-hiệu-cho-bài-toán-volterra-p24"><span class="header-section-number">B.4</span> Ký hiệu cho bài toán Volterra (P24)</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ký hiệu</th>
+<th>Ý nghĩa thống nhất</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(I=[a,b]\)</span>, <span class="math inline">\(\Delta\)</span></td>
+<td>Đoạn bất kỳ và miền tam giác Volterra</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(n\)</span>, <span class="math inline">\(h=(b-a)/(n-1)\)</span>, <span class="math inline">\(t_i\)</span></td>
+<td>Số nút (kể cả hai biên), bước lưới đều, nút thứ <span class="math inline">\(i\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(A_i\)</span>, <span class="math inline">\(\mathcal A_h\)</span>, <span class="math inline">\(\mathbf A(t)\)</span></td>
+<td>Hàm cơ sở, phân hoạch mờ và vectơ cột các hàm cơ sở</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(m_i=\int_I A_i\)</span></td>
+<td>Khối lượng trọng số của <span class="math inline">\(A_i\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(F_i[f]\)</span>, <span class="math inline">\(F_hf\)</span></td>
+<td>Thành phần và vectơ cột phép biến đổi F trực tiếp</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(R_h\mathbf c=\mathbf A^T\mathbf c\)</span>, <span class="math inline">\(Q_h=R_hF_h\)</span></td>
+<td>Toán tử tái tạo và phép xấp xỉ bằng biến đổi F ngược</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\Pi_h\)</span>, <span class="math inline">\(\omega_f\)</span></td>
+<td>Nội suy tuyến tính tại nút và môđun liên tục</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(V,V_k\)</span>, <span class="math inline">\(V_h,V_{k,h}\)</span></td>
+<td>Toán tử Volterra đúng và toán tử xấp xỉ</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(P=(p_{ij})\)</span>, <span class="math inline">\(p_{ij}=\int_a^{t_j}A_i\)</span></td>
+<td>Ma trận Volterra thuần, tam giác trên</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(K=(K_{ij})\)</span>, <span class="math inline">\(K_{ij}=F_{ij}[k]\)</span></td>
+<td>Ma trận thành phần hai biến, chỉ số <span class="math inline">\(i\)</span> ứng với <span class="math inline">\(t\)</span>, <span class="math inline">\(j\)</span> ứng với <span class="math inline">\(s\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(M_h=K\odot P^T\)</span></td>
+<td>Ma trận Volterra có hạt nhân tác động lên vectơ cột, tam giác dưới</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\lambda\)</span>, <span class="math inline">\(g\)</span>, <span class="math inline">\(u\)</span></td>
+<td>Tham số, hàm nguồn, nghiệm đúng</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathbf G=F_hg\)</span>, <span class="math inline">\(\mathbf U_h\)</span>, <span class="math inline">\(u_h=R_h\mathbf U_h\)</span></td>
+<td>Vectơ nguồn, hệ số nghiệm rời rạc, nghiệm tái tạo</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(B_h=\mathrm{Id}_n-\lambda M_h\)</span>, <span class="math inline">\(\mathbf r_h\)</span></td>
+<td>Ma trận hệ rời rạc và vectơ phần dư</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\lVert\cdot\rVert_\infty\)</span>, <span class="math inline">\(\lVert T\rVert_{X\to Y}\)</span></td>
+<td>Chuẩn cực đại (cần ghi miền khi mơ hồ) và chuẩn toán tử</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(C\)</span>, <span class="math inline">\(O(h^p)\)</span></td>
+<td>Hằng số độc lập <span class="math inline">\(h\)</span> (ghi sự phụ thuộc khác) và đánh giá tiệm cận</td>
+</tr>
+</tbody>
+</table>
+<p>Vectơ là cột, chỉ số toán học bắt đầu từ 1. Trong ký hiệu của bài báo, <span class="math inline">\(f_{iFT}=Q_hf\)</span>, <span class="math inline">\(\mathcal V^n=V_h\)</span> và <span class="math inline">\(\widetilde u_n=u_h\)</span>. Ký hiệu <span class="math inline">\(\ell=b-a\)</span>, <span class="math inline">\(\mu_{ir}\)</span> là mômen cấp <span class="math inline">\(r\)</span> tại nút <span class="math inline">\(i\)</span>, <span class="math inline">\(F_h^*\)</span> dùng mẫu điểm tại biên. Chuẩn vectơ là max trị tuyệt đối, chuẩn ma trận cảm sinh là max tổng trị tuyệt đối trên hàng.</p>
+</section>
+<section id="thuật-ngữ" class="level2" data-number="B.5">
+<h2 data-number="B.5" class="anchored" data-anchor-id="thuật-ngữ"><span class="header-section-number">B.5</span> Thuật ngữ</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tiếng Anh</th>
+<th>Tiếng Việt dùng thống nhất</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>fuzzy set</td>
+<td>tập mờ</td>
+</tr>
+<tr class="even">
+<td>membership function</td>
+<td>hàm thuộc</td>
+</tr>
+<tr class="odd">
+<td>fuzzy partition</td>
+<td>phân hoạch mờ</td>
+</tr>
+<tr class="even">
+<td>basic function</td>
+<td>hàm cơ sở</td>
+</tr>
+<tr class="odd">
+<td>support</td>
+<td>giá (của hàm)</td>
+</tr>
+<tr class="even">
+<td>uniform triangular fuzzy partition</td>
+<td>phân hoạch mờ tam giác đều</td>
+</tr>
+<tr class="odd">
+<td>direct / inverse F-transform</td>
+<td>phép biến đổi F trực tiếp / ngược</td>
+</tr>
+<tr class="even">
+<td>F-transform component</td>
+<td>thành phần của phép biến đổi F</td>
+</tr>
+<tr class="odd">
+<td>reconstruction</td>
+<td>tái tạo</td>
+</tr>
+<tr class="even">
+<td>modulus of continuity</td>
+<td>môđun liên tục</td>
+</tr>
+<tr class="odd">
+<td>interpolation, approximation</td>
+<td>nội suy, xấp xỉ</td>
+</tr>
+<tr class="even">
+<td>piecewise linear, bilinear</td>
+<td>tuyến tính từng khúc, song tuyến tính</td>
+</tr>
+<tr class="odd">
+<td>bounded / compact linear operator</td>
+<td>toán tử tuyến tính bị chặn / compact</td>
+</tr>
+<tr class="even">
+<td>operator norm</td>
+<td>chuẩn toán tử</td>
+</tr>
+<tr class="odd">
+<td>integral kernel, source function</td>
+<td>hạt nhân tích phân, hàm nguồn</td>
+</tr>
+<tr class="even">
+<td>Volterra integral equation of the second kind</td>
+<td>phương trình tích phân Volterra loại hai</td>
+</tr>
+<tr class="odd">
+<td>operational matrix</td>
+<td>ma trận toán tử</td>
+</tr>
+<tr class="even">
+<td>Hadamard product</td>
+<td>tích Hadamard</td>
+</tr>
+<tr class="odd">
+<td>forward substitution</td>
+<td>phương pháp thế tiến</td>
+</tr>
+<tr class="even">
+<td>consistency, stability, convergence</td>
+<td>tính nhất quán, tính ổn định, sự hội tụ</td>
+</tr>
+<tr class="odd">
+<td>convergence order, residual</td>
+<td>bậc hội tụ, phần dư</td>
+</tr>
+<tr class="even">
+<td>quadrature, computational complexity</td>
+<td>cầu phương số, độ phức tạp tính toán</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="các-ký-hiệu-dùng-khi-thực-nghiệm" class="level2" data-number="B.6">
+<h2 data-number="B.6" class="anchored" data-anchor-id="các-ký-hiệu-dùng-khi-thực-nghiệm"><span class="header-section-number">B.6</span> Các ký hiệu dùng khi thực nghiệm</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ký hiệu</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\omega(f,\delta)\)</span>, <span class="math inline">\(M_w[f]\)</span></td>
+<td>Môđun liên tục và trung bình có trọng số <span class="math inline">\(\int fw/\int w\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(T_h[\varphi]\)</span>, <span class="math inline">\(W=(w_{ji})\)</span></td>
+<td>Quy tắc hình thang tổ hợp và ma trận trọng số <span class="math inline">\((P^T=W)\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\theta_i\)</span></td>
+<td><span class="math inline">\(\theta_1=+1\)</span>, <span class="math inline">\(\theta_n=-1\)</span>, còn lại <span class="math inline">\(0\)</span> (độ lệch nút biên)</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\Theta(t)\)</span></td>
+<td><span class="math inline">\(u'(t)-\lambda k(t,t)u(t)\)</span> (Chương 6)</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(S\)</span>, <span class="math inline">\(q\)</span></td>
+<td>Ma trận cầu phương thưa và số điểm Gauss mỗi ô (Chương 9)</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\mathsf T\)</span></td>
+<td>Tập bài toán kiểm thử P1–P8 (Chương 6)</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathrm{Id}\)</span></td>
+<td>Toán tử hoặc ma trận đồng nhất</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="đổi-chỉ-số-khi-đọc-các-tài-liệu" class="level2" data-number="B.7">
+<h2 data-number="B.7" class="anchored" data-anchor-id="đổi-chỉ-số-khi-đọc-các-tài-liệu"><span class="header-section-number">B.7</span> Đổi chỉ số khi đọc các tài liệu</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Quy ước ghi trong đề cương</th>
+<th>Chỉ số</th>
+<th>Bước</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P24 và sách này</td>
+<td><span class="math inline">\(t_1,\ldots,t_n\)</span></td>
+<td><span class="math inline">\((b-a)/(n-1)\)</span></td>
+</tr>
+<tr class="even">
+<td>Pham–Perfilieva</td>
+<td><span class="math inline">\(x_0,\ldots,x_n\)</span></td>
+<td><span class="math inline">\((b-a)/n\)</span></td>
+</tr>
+<tr class="odd">
+<td>Zeinali</td>
+<td><span class="math inline">\(x_0=x_1\)</span> và <span class="math inline">\(x_{n+1}=x_n\)</span></td>
+<td>Đếm các khoảng có độ dài dương</td>
+</tr>
+</tbody>
+</table>
+<p>Hai hàng sau là chỉ dẫn tra cứu từ kế hoạch. Kiểm tra lại định nghĩa trong đúng ấn bản khi trích dẫn. Trong mã, chỉ số bắt đầu từ 0 và <span class="math inline">\(N=n-1\)</span> là số khoảng. Ký hiệu <span class="math inline">\(q\)</span> trong chứng minh ổn định là một tham số thực, khác số điểm Gauss ở Chương 9.</p>
+</section>
+<section id="ký-hiệu-trong-so-sánh-chi-phí" class="level2" data-number="B.8">
+<h2 data-number="B.8" class="anchored" data-anchor-id="ký-hiệu-trong-so-sánh-chi-phí"><span class="header-section-number">B.8</span> Ký hiệu trong so sánh chi phí</h2>
+<p>Với <span class="math inline">\(f\ge0\)</span>, <span class="math inline">\(g&gt;0\)</span> kể từ một chỉ số, các điều kiện trong bảng được hiểu là đúng với mọi <span class="math inline">\(n\)</span> đủ lớn. Xem <a href="../chapters/09-complexity.html#so-sanh-chi-phi">bài về tỉ số</a>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ký hiệu</th>
+<th>Cách đọc và ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(f=O(g)\)</span></td>
+<td>O lớn, <span class="math inline">\(f(n)\le Cg(n)\)</span> với hằng <span class="math inline">\(C&gt;0\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(f=o(g)\)</span></td>
+<td>o nhỏ, <span class="math inline">\(f(n)&lt;\varepsilon g(n)\)</span> với mỗi <span class="math inline">\(\varepsilon&gt;0\)</span>, ngưỡng có thể phụ thuộc <span class="math inline">\(\varepsilon\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(f=\Theta(g)\)</span></td>
+<td>Cùng bậc, <span class="math inline">\(cg(n)\le f(n)\le Cg(n)\)</span> với <span class="math inline">\(0&lt;c\le C\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\lfloor x\rfloor,\ \lceil x\rceil\)</span></td>
+<td>Phần nguyên dưới và trên, làm tròn về <span class="math inline">\(-\infty\)</span> và <span class="math inline">\(+\infty\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(N,n,q\)</span></td>
+<td>Số đoạn, số nút <span class="math inline">\(n=N+1\)</span>, số điểm Gauss mỗi đoạn trong Chương 9</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\delta,D_N\)</span></td>
+<td>Dung sai và cận trên sai số đều trong thí nghiệm P4 ở Chương 10</td>
+</tr>
+</tbody>
+</table>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../appendices/proof-techniques.html" class="pagination-link" aria-label="Kỹ thuật chứng minh">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Kỹ thuật chứng minh</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../appendices/solutions.html" class="pagination-link" aria-label="Lời giải và gợi ý">
+        <span class="nav-page-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Lời giải và gợi ý</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<script src="../assets/data.js" defer=""></script>
+<script src="../assets/lab.js" defer=""></script>
+<script src="../assets/demos.js" defer=""></script>
+<script src="../assets/surfaces.js" defer=""></script>
+
+
+
+
+</body></html>

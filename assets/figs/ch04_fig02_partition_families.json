@@ -1,0 +1,64 @@
+{
+  "script": "ch04_fig02_partition_families.py",
+  "date": "2026-12-21",
+  "params": {
+    "quick": false,
+    "seed": 12345,
+    "N_default": [
+      10,
+      20,
+      40,
+      80,
+      160,
+      320,
+      640
+    ],
+    "figure": "4.2"
+  },
+  "checks": [
+    [
+      "Tổng",
+      4.440892098500626e-16,
+      1e-14,
+      true
+    ],
+    [
+      "Nút",
+      2.220446049250313e-16,
+      1e-14,
+      true
+    ],
+    [
+      "Tổng",
+      6.661338147750939e-16,
+      1e-14,
+      true
+    ],
+    [
+      "Nút",
+      0.0,
+      1e-14,
+      true
+    ],
+    [
+      "Tổng",
+      6.661338147750939e-16,
+      1e-14,
+      true
+    ],
+    [
+      "Nút",
+      1.479114197289397e-31,
+      1e-14,
+      true
+    ]
+  ],
+  "versions": {
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2",
+    "scipy": "1.18.1"
+  },
+  "files": [
+    "ch04_fig02_partition_families.svg"
+  ]
+}
