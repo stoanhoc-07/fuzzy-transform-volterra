@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="vi" xml:lang="vi"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>8&nbsp; Hệ rời rạc, ổn định và hội tụ – Phép biến đổi F và phương pháp ma trận toán tử cho phương trình tích phân Volterra</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 1em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/09-complexity.html" rel="next">
+<link href="../chapters/07-operational-matrix.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-59f75f3c922cc8ef328121b7d170593f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Không tìm thấy kết quả",
+    "search-matching-documents-text": "trang phù hợp",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Xóa",
+    "search-text-placeholder": "Tìm trong sách",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Tìm",
+    "search-label": "Tìm trong sách"
+  }
+}</script>
+
+  
+  <script defer="" src="../assets/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles/textbook.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/08-convergence.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Hệ rời rạc, ổn định và hội tụ</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Tìm trong sách" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Phép biến đổi F và phương trình Volterra</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Tìm trong sách"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lời mở đầu</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-real-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Giải tích thực cho bài toán xấp xỉ</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-functional-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chuẩn, toán tử bị chặn và chuỗi Neumann</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-approximation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Nội suy, hình thang, Gauss–Legendre và thác triển</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-f-transform-1d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Phân hoạch mờ và phép biến đổi F một biến</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-f-transform-2d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Phép biến đổi F hai biến</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-volterra.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Toán tử và phương trình tích phân Volterra</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-operational-matrix.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Ma trận toán tử Volterra</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-convergence.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Hệ rời rạc, ổn định và hội tụ</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-complexity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Cầu phương, lập trình và độ phức tạp</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-research.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Tái lập và đọc phản biện</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tài liệu tham khảo</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Phụ lục</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/proof-techniques.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Kỹ thuật chứng minh</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/notation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Ký hiệu và thuật ngữ</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/solutions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Lời giải và gợi ý</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/verification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Hồ sơ kiểm định và tái lập</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/fuzzy-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Số mờ và hệ hai phương trình</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/probability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Xác suất cho thí nghiệm nhiễu</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/module-fm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">G</span>&nbsp; <span class="chapter-title">Từ trung bình đến phép biến đổi F bậc cao</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/module-abel.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">H</span>&nbsp; <span class="chapter-title">Nhân kỳ dị yếu kiểu Abel</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Trong trang này</h2>
+   
+  <ul>
+  <li><a href="#buoi-8-1" id="toc-buoi-8-1" class="nav-link active" data-scroll-target="#buoi-8-1"><span class="header-section-number">8.1</span> Hai điều kiện để tin vào nghiệm số</a></li>
+  <li><a href="#sáu-bước-của-phương-pháp" id="toc-sáu-bước-của-phương-pháp" class="nav-link" data-scroll-target="#sáu-bước-của-phương-pháp"><span class="header-section-number">8.2</span> Sáu bước của phương pháp</a>
+  <ul class="collapse">
+  <li><a href="#p4-he" id="toc-p4-he" class="nav-link" data-scroll-target="#p4-he">P4 và phép thế tiến bằng tay</a></li>
+  </ul></li>
+  <li><a href="#các-khối-đầu-đóng-kín-và-thế-tiến" id="toc-các-khối-đầu-đóng-kín-và-thế-tiến" class="nav-link" data-scroll-target="#các-khối-đầu-đóng-kín-và-thế-tiến"><span class="header-section-number">8.3</span> Các khối đầu đóng kín và thế tiến</a></li>
+  <li><a href="#grönwall-rời-rạc-và-hằng-số-ổn-định" id="toc-grönwall-rời-rạc-và-hằng-số-ổn-định" class="nav-link" data-scroll-target="#grönwall-rời-rạc-và-hằng-số-ổn-định"><span class="header-section-number">8.4</span> Grönwall rời rạc và hằng số ổn định</a></li>
+  <li><a href="#buoi-8-2" id="toc-buoi-8-2" class="nav-link" data-scroll-target="#buoi-8-2"><span class="header-section-number">8.5</span> Tách phần dư thành ba nguồn</a></li>
+  <li><a href="#hội-tụ-và-cận-toàn-đoạn" id="toc-hội-tụ-và-cận-toàn-đoạn" class="nav-link" data-scroll-target="#hội-tụ-và-cận-toàn-đoạn"><span class="header-section-number">8.6</span> Hội tụ và cận toàn đoạn</a></li>
+  <li><a href="#bài-tập-nghiên-cứu" id="toc-bài-tập-nghiên-cứu" class="nav-link" data-scroll-target="#bài-tập-nghiên-cứu"><span class="header-section-number">8.7</span> Bài tập nghiên cứu</a></li>
+  <li><a href="#bài-tập-cuối-chương" id="toc-bài-tập-cuối-chương" class="nav-link" data-scroll-target="#bài-tập-cuối-chương"><span class="header-section-number">8.8</span> Bài tập cuối chương</a>
+  <ul class="collapse">
+  <li><a href="#củng-cố-và-đọc-bài-báo" id="toc-củng-cố-và-đọc-bài-báo" class="nav-link" data-scroll-target="#củng-cố-và-đọc-bài-báo">Củng cố và đọc bài báo</a></li>
+  <li><a href="#luyen-08" id="toc-luyen-08" class="nav-link" data-scroll-target="#luyen-08">Thế tiến và truy tìm sai số</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Hệ rời rạc, ổn định và hội tụ</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+<div class="book-share"><button type="button" id="share-page"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg> Sao chép liên kết</button> <span role="status"></span></div>
+<style>
+.book-share{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:.65rem 0 1rem;font-size:.88rem}
+#share-page{display:inline-flex;align-items:center;gap:.45rem;padding:.34rem .7rem;border:1px solid #227169;border-radius:.45rem;background:#effaf8;color:#125751;cursor:pointer}
+#share-page:hover{background:#d6efea} @media print{.book-share{display:none}}
+</style>
+<script>
+document.getElementById("share-page").addEventListener("click",async function(){
+ const link=new URL(location.href);link.search="";
+ const status=this.nextElementSibling;
+ try{await navigator.clipboard.writeText(link.href);status.textContent="Đã sao chép";setTimeout(()=>status.textContent="",3500)}
+ catch(e){window.prompt("Sao chép đường dẫn này",link.href)}
+});
+</script></header>
+
+
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Buổi</th>
+<th>Câu hỏi chính</th>
+<th>Tự dựng lại</th>
+<th>Vận dụng</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="#buoi-8-1">1</a></td>
+<td>Giải hệ có khuếch đại nhiễu không?</td>
+<td>Khử số nút trong cận nghịch đảo.</td>
+<td>Với <span class="math inline">\(M=2,\ell=1,\lambda=3\)</span>, tìm <span class="math inline">\(n\)</span> nhỏ nhất để <span class="math inline">\(q\le1/2\)</span>.</td>
+</tr>
+<tr class="even">
+<td><a href="#buoi-8-2">2</a></td>
+<td>Sai số còn lại do đâu?</td>
+<td>Thêm bớt tổng hình thang và tách ba sai số.</td>
+<td>Xét nguồn <span class="math inline">\(g(t)=2t\)</span> trong P4, tìm cận dưới tại 0.</td>
+</tr>
+</tbody>
+</table>
+<section id="buoi-8-1" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="buoi-8-1"><span class="header-section-number">8.1</span> Hai điều kiện để tin vào nghiệm số</h2>
+<p>Nếu đưa dữ liệu đúng vào hệ mà chỉ sai một lượng nhỏ, liệu giải hệ có bảo đảm thu được nghiệm gần đúng? Hệ vô hướng <span class="math inline">\(hx=h\)</span> có nghiệm 1 nhưng thay vế phải bằng <span class="math inline">\(2h\)</span> cho nghiệm 2, dù nhiễu chỉ bằng <span class="math inline">\(h\)</span>. Cần xét cả phần dư và mức khuếch đại của nghịch đảo.</p>
+<div id="def-stable" class="theorem definition">
+<p><span class="theorem-title"><strong>Định nghĩa 8.1 (Ba câu hỏi khác nhau)</strong></span> Xét <span class="math inline">\(B_h\mathbf U_h=\mathbf G_h\)</span> và vectơ so sánh <span class="math inline">\(\mathbf z_h\)</span>. <strong>Nhất quán trên vectơ so sánh</strong> nghĩa là <span class="math inline">\(\|B_h\mathbf z_h-\mathbf G_h\|_\infty\to0\)</span>. <strong>Ổn định đều</strong> đòi tồn tại <span class="math inline">\(C,h_0\)</span> để hệ khả nghịch và <span class="math inline">\(\|B_h^{-1}\|_\infty\le C\)</span> trên mọi lưới <span class="math inline">\(h&lt;h_0\)</span>. <strong>Hội tụ đều của nghiệm tái tạo</strong> đòi <span class="math inline">\(\|R_h\mathbf U_h-u\|_\infty\to0\)</span>. Cần ghi cách chọn <span class="math inline">\(\mathbf z_h\)</span> vì hai vectơ mẫu và trung bình khác nhau.</p>
+</div>
+<div id="lem-three-error" class="theorem lemma">
+<p><span class="theorem-title"><strong>Bổ đề 8.1 (Từ phần dư tới sai số hàm)</strong></span> Với mọi <span class="math inline">\(\mathbf z_h\)</span> và <span class="math inline">\(B_h\)</span> khả nghịch, <span class="math display">\[
+\|u-u_h\|_\infty\le\|u-R_h\mathbf z_h\|_\infty+
+\|R_h\|\|B_h^{-1}\|_\infty\|B_h\mathbf z_h-\mathbf G_h\|_\infty .
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Chứng minh</em>. </span>Vì <span class="math inline">\(B_h\mathbf U_h=\mathbf G_h\)</span> và <span class="math inline">\(u_h=R_h\mathbf U_h\)</span>, <span class="math display">\[
+\begin{aligned}
+B_h(\mathbf z_h-\mathbf U_h)&amp;=B_h\mathbf z_h-\mathbf G_h,\\
+u-u_h&amp;=(u-R_h\mathbf z_h)+R_h(\mathbf z_h-\mathbf U_h)\\
+&amp;=(u-R_h\mathbf z_h)+R_hB_h^{-1}(B_h\mathbf z_h-\mathbf G_h).
+\end{aligned}
+\]</span> Áp dụng bất đẳng thức tam giác rồi dùng <span class="math inline">\(\|R_hB_h^{-1}\|\le\|R_h\|\|B_h^{-1}\|_\infty\)</span>.</p>
+</div>
+</section>
+<section id="sáu-bước-của-phương-pháp" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="sáu-bước-của-phương-pháp"><span class="header-section-number">8.2</span> Sáu bước của phương pháp</h2>
+<p>Ta dùng vectơ cột, <span class="math inline">\(k\)</span> trên <span class="math inline">\(I^2\)</span> và các tích phân thành phần chính xác. Đối chiếu Mục 5, (43)–(50) <span class="citation" data-cites="perfilieva2024volterra">[<a href="../references.html#ref-perfilieva2024volterra" role="doc-biblioref">1</a>, pp.&nbsp;15-16]</span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Bước</th>
+<th>Thao tác thực hiện được</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S1</td>
+<td>Chọn <span class="math inline">\(n\)</span>, tính <span class="math inline">\(h\)</span>, dựng <span class="math inline">\(A_i\)</span> và <span class="math inline">\(P\)</span>.</td>
+</tr>
+<tr class="even">
+<td>S2</td>
+<td>Tính <span class="math inline">\(\mathbf G=F_hg\)</span> và <span class="math inline">\(K_{ij}=F_{ij}[k]\)</span>. Giữ <span class="math inline">\(\mathbf U_h\)</span> làm ẩn.</td>
+</tr>
+<tr class="odd">
+<td>S3</td>
+<td>Đặt phương trình gần đúng <span class="math inline">\(R_h\mathbf U_h=R_h\mathbf G+\lambda R_hM_h\mathbf U_h\)</span> theo (44).</td>
+</tr>
+<tr class="even">
+<td>S4</td>
+<td>So hệ số của các nón, chuyển (45) sang dạng cột (46).</td>
+</tr>
+<tr class="odd">
+<td>S5</td>
+<td>Giải từ hàng 1 đến <span class="math inline">\(n\)</span>, dùng (47) như biểu diễn lý thuyết.</td>
+</tr>
+<tr class="even">
+<td>S6</td>
+<td>Tái tạo <span class="math inline">\(u_h=R_h\mathbf U_h\)</span> theo (48).</td>
+</tr>
+</tbody>
+</table>
+<p>Vì <span class="math inline">\(R_h\)</span> đơn ánh, S3 tương đương chính xác với <span id="eq-discrete-system"><span class="math display">\[
+B_h\mathbf U_h=\mathbf G,\qquad B_h=\mathrm{Id}_n-\lambda M_h.
+\tag{8.1}\]</span></span></p>
+<p>Phép gần đúng diễn ra khi lập S3 từ phương trình liên tục. Nếu áp dụng <span class="math inline">\(F_h\)</span> vào phương trình đúng ta chỉ có <span class="math inline">\(F_hu=\mathbf G+\lambda F_h V_k u\)</span>. Để chuyển sang (46) phải thay <span class="math inline">\(F_hV_k u\)</span> bằng biểu thức ma trận. Không thể viện <span class="math inline">\(F_hR_h=\mathrm{Id}_n\)</span> để xóa bước này.</p>
+<p><strong>Chi tiết dễ bỏ sót.</strong> Ở trang 15, vế cuối của (50) trong PDF không lặp thừa số <span class="math inline">\(h/2\)</span> trước ma trận tam giác dưới. Chuyển vị không làm mất thừa số ấy. Ta giữ <span class="math inline">\(h/2\)</span> theo (18), (20), (46). Với <span class="math inline">\(k=1\)</span>, tổng hàng cuối của <span class="math inline">\(M_h\)</span> phải là <span class="math inline">\(b-a\)</span>.</p>
+<div id="prp-pivot" class="theorem proposition">
+<p><span class="theorem-title"><strong>Mệnh đề 8.1 (Điều kiện cần và đủ cho khả nghịch)</strong></span> <span class="math inline">\(B_h\)</span> khả nghịch khi và chỉ khi <span class="math inline">\(1-\lambda h K_{ii}/2\ne0\)</span> với mọi <span class="math inline">\(2\le i\le n\)</span>. Không có điều kiện này tại <span class="math inline">\(i=1\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Chứng minh</em>. </span>Theo <a href="07-operational-matrix.html#prp-causal" class="quarto-xref">Mệnh đề&nbsp;<span>7.5</span></a>, <span class="math inline">\(B_h=\mathrm{Id}_n-\lambda M_h\)</span> tam giác dưới. Khai triển định thức theo hàng đầu của từng ma trận con còn lại cho <span class="math display">\[
+\det B_h=\prod_{i=1}^n (1-\lambda K_{ii}p_{ii})
+=1\cdot\prod_{i=2}^n(1-\lambda hK_{ii}/2).
+\]</span> Tích khác 0 khi và chỉ khi từng thừa số khác 0. Hàng đầu có <span class="math inline">\(p_{11}=0\)</span>.</p>
+</div>
+<section id="p4-he" class="level3">
+<h3 class="anchored" data-anchor-id="p4-he">P4 và phép thế tiến bằng tay</h3>
+<p>Lấy <a href="../chapters/04-f-transform-1d.html#p4-nguon">cột nguồn</a> và <a href="../chapters/07-operational-matrix.html#p4-ma-tran">ma trận diện tích</a>. Với <span class="math inline">\(\lambda=1\)</span>, <span class="math inline">\(n=3\)</span>, <span class="math inline">\(h=1/2\)</span>, <a href="#eq-discrete-system" class="quarto-xref">Công thức&nbsp;<span>8.1</span></a> trở thành <span class="math display">\[
+\begin{pmatrix}
+1&amp;0&amp;0\\-1/4&amp;3/4&amp;0\\-1/4&amp;-1/2&amp;3/4
+\end{pmatrix}
+\begin{pmatrix}U_1\\U_2\\U_3\end{pmatrix}
+=\begin{pmatrix}1/6\\1/2\\5/6\end{pmatrix}.
+\]</span> Hàng đầu cho <span class="math inline">\(U_1=1/6\)</span>. Hai hàng kế tiếp cho <span class="math display">\[
+U_2=\frac43\left(\frac12+\frac1{24}\right)=\frac{13}{18},\qquad
+U_3=\frac43\left(\frac56+\frac1{24}+\frac{13}{36}\right)=\frac{89}{54}.
+\]</span> Vậy <span class="math inline">\(u_h(0)=1/6\)</span> trong khi <span class="math inline">\(u(0)=0\)</span>. Sai lệch đã có ở nguồn trước phép thế tiến. Tổng quát, <span class="math inline">\(G_1=(2/h)\int_0^h s(1-s/h)\,\mathrm ds=h/3\)</span> nên <span class="math inline">\(\|u-u_h\|_\infty\ge h/3\)</span>. Dù giải hệ chính xác đến đâu, phương pháp này trên P4 cũng không thể có sai số đều <span class="math inline">\(O(h^2)\)</span>.</p>
+</section>
+</section>
+<section id="các-khối-đầu-đóng-kín-và-thế-tiến" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="các-khối-đầu-đóng-kín-và-thế-tiến"><span class="header-section-number">8.3</span> Các khối đầu đóng kín và thế tiến</h2>
+<p>Đặt <span class="math inline">\(\alpha=|\lambda|\|k\|_\infty\)</span>. Vì <span class="math inline">\(|K_{ij}|\le\|k\|_\infty\)</span>, <span class="math inline">\(\alpha h/2&lt;1\)</span> là đủ. Phương pháp thế tiến (<em>forward substitution</em>) dùng <span class="math display">\[
+U_i=\frac{G_i+\lambda\sum_{j&lt;i}p_{ji}K_{ij}U_j}
+{1-\lambda p_{ii}K_{ii}} .
+\]</span> Tại <span class="math inline">\(i=1\)</span> tổng rỗng. Giả sử đã giải đúng <span class="math inline">\(i-1\)</span> hàng, hàng <span class="math inline">\(i\)</span> chỉ còn một ẩn có hệ số khác 0. Giải nó không thay đổi các hàng cũ. Quy nạp chứng minh thuật toán.</p>
+<div id="prp-prefix" class="theorem proposition">
+<p><span class="theorem-title"><strong>Mệnh đề 8.2 (Tính đóng kín của khối đầu (T5))</strong></span> Nếu <span class="math inline">\(B_h\)</span> tam giác dưới khả nghịch, nghiệm của <span class="math inline">\(m\)</span> hàng và cột đầu với vế phải tương ứng bằng <span class="math inline">\(m\)</span> thành phần đầu của nghiệm hệ đầy đủ, <span class="math inline">\(1\le m\le n\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Chứng minh</em>. </span>Trường hợp <span class="math inline">\(m=n\)</span> hiển nhiên. Với <span class="math inline">\(m&lt;n\)</span>, tách khối tại hàng và cột <span class="math inline">\(m\)</span>, <span class="math display">\[
+\begin{pmatrix}B_{11}&amp;0\\ B_{21}&amp;B_{22}\end{pmatrix}
+\begin{pmatrix}U^{(1)}\\ U^{(2)}\end{pmatrix}
+=\begin{pmatrix}G^{(1)}\\ G^{(2)}\end{pmatrix}.
+\]</span> Vì <span class="math inline">\(\det B_h=\det B_{11}\det B_{22}\ne0\)</span>, ta có <span class="math display">\[
+\begin{aligned}
+U^{(1)}&amp;=B_{11}^{-1}G^{(1)}, \\
+U^{(2)}&amp;=B_{22}^{-1}(G^{(2)}-B_{21}U^{(1)}).
+\end{aligned}
+\]</span> Biểu thức thứ nhất độc lập với <span class="math inline">\(G^{(2)}\)</span>, chứng minh tính chất T5.</p>
+</div>
+<p>Hàng <span class="math inline">\(i\)</span> cần <span class="math inline">\(i-1\)</span> phép nhân và <span class="math inline">\(i-1\)</span> phép trừ nếu trừ lần lượt, rồi một phép chia. Cộng theo <span class="math inline">\(i\)</span> cho <span class="math inline">\(n(n+1)/2\)</span> phép nhân hoặc chia và <span class="math inline">\(n(n-1)/2\)</span> phép cộng hoặc trừ. Đây là cách đếm cho thế tiến tổng quát sau khi đã lập hệ.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/figs/ch08_fig01_dependency.svg" class="img-fluid figure-img" style="width:92.0%" alt="Ba khối đầu của cùng hệ tam giác cho đúng các tiền tố của nghiệm đầy đủ."></p>
+<figcaption>H8.1 · Ba khối đầu của cùng hệ tam giác cho đúng các tiền tố của nghiệm đầy đủ.</figcaption>
+</figure>
+</div>
+<p><a href="../assets/figs/ch08_fig01_dependency.json">Thông số và kiểm tra H8.1</a></p>
+<div id="exm-triangular" class="theorem example">
+<p><span class="theorem-title"><strong>Ví dụ 8.1 (Giải từng hàng với ba nút)</strong></span> Chọn <span class="math inline">\(g=k=1\)</span>, <span class="math inline">\(\lambda=1\)</span>, ba nút trên đoạn đơn vị. Hàng đầu cho <span class="math inline">\(U_1=1\)</span>. Hai hàng tiếp theo cho <span class="math inline">\(U_2=(1+1/4)/(3/4)=5/3\)</span> và <span class="math inline">\(U_3=(1+1/4+5/6)/(3/4)=25/9\)</span>. Cắt sau hàng hai vẫn cho đúng <span class="math inline">\(5/3\)</span>.</p>
+</div>
+<p><strong>Thử trên hình.</strong> Thay lần lượt hàng cuối được giải và <span class="math inline">\(\lambda\)</span>. Tại <span class="math inline">\(n=3,\lambda=4\)</span>, hãy nhìn vào mẫu số trước khi tiếp tục. Thí nghiệm dùng <span class="math inline">\(g=t\)</span>, còn ví dụ tính tay phía trên dùng <span class="math inline">\(g=1\)</span>.</p>
+<p><strong>Dự đoán.</strong> Ở hàng đầu, đổi <span class="math inline">\(\lambda\)</span> có làm thay đổi giá trị nghiệm số không?</p>
+<div class="lab" data-lab="8">
+
+</div>
+<p><strong>Giải thích.</strong> Viết hàng đầu của ma trận tích phân rồi so với trung bình nguồn.</p>
+</section>
+<section id="grönwall-rời-rạc-và-hằng-số-ổn-định" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="grönwall-rời-rạc-và-hằng-số-ổn-định"><span class="header-section-number">8.4</span> Grönwall rời rạc và hằng số ổn định</h2>
+<div id="thm-stability" class="theorem">
+<p><span class="theorem-title"><strong>Định lý 8.1 (Chặn nghịch đảo cho mọi khối đầu (T4))</strong></span> Cho <span class="math inline">\(T\)</span> tam giác dưới cấp <span class="math inline">\(m\)</span>, <span class="math inline">\(|T_{ij}|\le h\kappa\)</span> nếu <span class="math inline">\(j&lt;i\)</span>, <span class="math inline">\(|T_{ii}|\le h\kappa/2\)</span>. Đặt <span class="math inline">\(q=|\lambda|h\kappa/2&lt;1\)</span> và <span class="math inline">\(\theta=(1+q)/(1-q)\)</span>. Khi đó <span class="math display">\[
+\|(\mathrm{Id}_m-\lambda T)^{-1}\|_\infty\le \frac{\theta^{m-1}}{1-q}.
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Chứng minh</em>. </span><strong>Hệ so sánh.</strong> Đặt <span class="math inline">\(B=\mathrm{Id}_m-\lambda T\)</span>. Vì <span class="math inline">\(|1-\lambda T_{ii}|\ge1-q&gt;0\)</span>, <span class="math inline">\(B\)</span> khả nghịch. Với <span class="math inline">\(B\mathbf x=\mathbf b\)</span> và <span class="math inline">\(\rho=\|\mathbf b\|_\infty\)</span>, <span class="math display">\[
+\begin{aligned}
+(1-\lambda T_{ii})x_i&amp;=b_i+\lambda\sum_{j&lt;i}T_{ij}x_j,\\
+(1-q)|x_i|&amp;\le |b_i|+|\lambda|\sum_{j&lt;i}|T_{ij}||x_j|\\
+&amp;\le \rho+2q\sum_{j&lt;i}|x_j|.
+\end{aligned}
+\]</span> Xác định <span class="math inline">\(y_i\)</span> bởi <span class="math inline">\((1-q)y_i=\rho+2q\sum_{j&lt;i}y_j\)</span>. Ta có <span class="math inline">\(|x_1|\le\rho/(1-q)=y_1\)</span>. Nếu <span class="math inline">\(|x_j|\le y_j\)</span> với <span class="math inline">\(j&lt;i\)</span> thì <span class="math inline">\((1-q)|x_i|\le\rho+2q\sum_{j&lt;i}y_j=(1-q)y_i\)</span>. Đây là phép quy nạp trong <a href="02-functional-analysis.html#lem-majorant" class="quarto-xref">Bổ đề&nbsp;<span>2.2</span></a>.</p>
+<p><strong>Giải hệ so sánh.</strong> Trừ hai đẳng thức liên tiếp, <span class="math display">\[
+\begin{aligned}
+(1-q)(y_{i+1}-y_i)&amp;=2q\left(\sum_{j\le i}y_j-\sum_{j&lt;i}y_j\right)=2qy_i,\\
+(1-q)y_{i+1}&amp;=(1+q)y_i,\qquad y_i=\theta^{i-1}\rho/(1-q).
+\end{aligned}
+\]</span> Vì <span class="math inline">\(\theta\ge1\)</span> nên <span class="math inline">\(\|B^{-1}\mathbf b\|_\infty\le y_m\)</span>. Theo định nghĩa chuẩn cảm sinh, <span class="math display">\[
+\|B^{-1}\|_\infty=\sup_{\mathbf b\ne0}\frac{\|B^{-1}\mathbf b\|_\infty}{\|\mathbf b\|_\infty}
+\le\frac{\theta^{m-1}}{1-q}.
+\]</span> Với <span class="math inline">\(\lambda\ne0\)</span>, chọn <span class="math inline">\(\lambda T_{ii}=q\)</span>, <span class="math inline">\(\lambda T_{ij}=2q\)</span> khi <span class="math inline">\(j&lt;i\)</span>, <span class="math inline">\(\mathbf b=\mathbf1\)</span>. Khi ấy <span class="math inline">\(x_i=y_i\)</span> nên đạt dấu bằng. Với <span class="math inline">\(\lambda=0\)</span> hai vế đều bằng 1.</p>
+</div>
+<p>Để áp dụng cho <span class="math inline">\(B_h\)</span>, lấy <span class="math inline">\(\kappa=\|k\|_\infty\)</span>, vì <span class="math inline">\(|K_{ij}|\le\kappa\)</span>. Nếu <span class="math inline">\(q\le1/2\)</span>, <span class="math inline">\(\log\theta=2\int_0^q(1-z^2)^{-1}\mathrm dz\le 8q/3\)</span>, nên chuẩn nghịch đảo mọi khối đầu bị chặn bởi <span class="math inline">\(C_B=2e^{4|\lambda|\kappa\ell/3}\)</span>. Với <span class="math inline">\(m=n\)</span> và <span class="math inline">\(h\to0\)</span>, <strong>cận</strong> <span class="math inline">\(\theta^{n-1}/(1-q)\)</span> tiến tới <span class="math inline">\(e^{|\lambda|\kappa\ell}\)</span> vì <span class="math inline">\(\log\theta/(2q)\to1\)</span>.</p>
+<p>Trường hợp <span class="math inline">\(k=\kappa&gt;0,\lambda&gt;0\)</span> có nghịch đảo không âm. Chuẩn bằng giá trị lớn nhất của nghiệm ứng với vế phải hằng 1. Hàng đầu cho 1, trừ hai phương trình hình thang liên tiếp cho tỉ số <span class="math inline">\(\theta\)</span> kể cả cặp đầu. Vậy chuẩn bằng <span class="math inline">\(\theta^{n-1}\)</span>, đạt giới hạn nói trên. Với hạt nhân đổi dấu không thể suy ra đẳng thức từ cận.</p>
+<p><strong>Thử trên hình.</strong> Chọn <span class="math inline">\(\lambda=2\)</span>, thay cấp khối đầu rồi tăng số khoảng. Với nhân hằng, hàng đầu của ma trận tích phân bằng 0 nên chuẩn thật thiếu thừa số <span class="math inline">\(1/(1-q)\)</span> so với cận cho cả lớp.</p>
+<p><strong>Dự đoán.</strong> Giữ số đoạn cố định, tăng cấp khối có làm chuẩn nghịch đảo giảm không?</p>
+<div class="lab" data-demo="stability">
+
+</div>
+<p><strong>Giải thích.</strong> Dùng các hàng cũ trong khối lớn hơn để so tổng trị tuyệt đối.</p>
+<p>Đây là Grönwall rời rạc. Điều kiện khả nghịch từng lưới riêng lẻ yếu hơn ổn định (<em>stability</em>). Chẳng hạn <span class="math inline">\(\operatorname{diag}(h,1)\)</span> luôn khả nghịch khi <span class="math inline">\(h&gt;0\)</span> nhưng chuẩn nghịch đảo ít nhất <span class="math inline">\(1/h\)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/figs/ch08_fig02_stability_constant.svg" class="img-fluid figure-img" style="width:92.0%" alt="Chuẩn số và cận so sánh cho P3 khi thay tham số. Cận chỉ được vẽ khi q nhỏ hơn 1."></p>
+<figcaption>H8.2 · Chuẩn số và cận so sánh cho P3 khi thay tham số. Cận chỉ được vẽ khi q nhỏ hơn 1.</figcaption>
+</figure>
+</div>
+<p><a href="../assets/figs/ch08_fig02_stability_constant.json">Thông số và kiểm tra H8.2</a></p>
+<p><strong>Dừng sau phần ổn định.</strong> Từ <span class="math inline">\(\log\theta\le8q/3\)</span> hãy tự khử <span class="math inline">\(n\)</span> trong số mũ bằng <span class="math inline">\((n-1)h=\ell\)</span> trước khi nhìn bảng.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Đại lượng</th>
+<th>Phụ thuộc vào đâu?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\ell=b-a\)</span>, <span class="math inline">\(M=\kappa=\|k\|_\infty\)</span> trên hình vuông</td>
+<td>Cố định đoạn và cách mở rộng hạt nhân, không phụ thuộc <span class="math inline">\(n\)</span>.</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(h=\ell/(n-1)\)</span>, <span class="math inline">\(q=|\lambda|Mh/2\)</span></td>
+<td>Thay đổi theo <span class="math inline">\(n\)</span>. Ở đây <span class="math inline">\(q\)</span> là tỉ số trong định lý ổn định. Chương 9 dùng lại chữ <span class="math inline">\(q\)</span> cho số điểm Gauss.</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(C_B=2\exp(4|\lambda|M\ell/3)\)</span></td>
+<td>Chung cho mọi khối đầu và mọi <span class="math inline">\(n\)</span> thỏa <span class="math inline">\(n-1\ge|\lambda|M\ell\)</span>, tức <span class="math inline">\(q\le1/2\)</span>.</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\mathbf r_h=B_h F_hu-\mathbf G\)</span></td>
+<td>Phụ thuộc lưới và nghiệm liên tục, cần ước lượng riêng.</td>
+</tr>
+</tbody>
+</table>
+<p>Ở P4, hàng đầu của phần dư bằng <span class="math inline">\(F_1[u-g]\)</span>. Vì <span class="math inline">\(e^t-1-t&gt;0\)</span> khi <span class="math inline">\(t&gt;0\)</span>, giá trị này dương dù <span class="math inline">\(B_h\mathbf U_h-\mathbf G=0\)</span>. Phần nào trong sai số còn tồn tại khi giải hệ đúng tuyệt đối?</p>
+</section>
+<section id="buoi-8-2" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="buoi-8-2"><span class="header-section-number">8.5</span> Tách phần dư thành ba nguồn</h2>
+<div id="def-residual" class="theorem definition">
+<p><span class="theorem-title"><strong>Định nghĩa 8.2 (Phần dư trên hệ số F)</strong></span> <strong>Phần dư</strong> (<em>residual</em>) ứng với hệ số <span class="math inline">\(F_hu\)</span> là <span class="math inline">\(\mathbf r_h=B_hF_hu-\mathbf G\)</span>. <strong>Tính nhất quán</strong> (<em>consistency</em>) với cách chọn này và <strong>hội tụ</strong> (<em>convergence</em>) lần lượt là <span class="math display">\[
+\lim_{h\to0}\|\mathbf r_h\|_\infty=0,\qquad
+\lim_{h\to0}\|u-u_h\|_\infty=0.
+\]</span> Phần dư đại số của nghiệm rời rạc là <span class="math inline">\(B_h\mathbf U_h-\mathbf G=\mathbf0\)</span> trong số học chính xác.</p>
+</div>
+<p>Ký hiệu <span class="math inline">\(v=V_k u\)</span>, <span class="math inline">\(u_j=u(t_j)\)</span>, <span class="math inline">\(k_{ij}=k(t_i,t_j)\)</span>. Từ <span class="math inline">\(F_hu=\mathbf G+\lambda F_hv\)</span>, thêm bớt <span class="math inline">\(v(t_i)\)</span> và hình thang trên mẫu thật. Ta được <span class="math inline">\(r_i=\lambda(I_i+II_i+III_i)\)</span>, kể cả <span class="math inline">\(\lambda=0\)</span>, với <span class="math display">\[
+\begin{aligned}
+I_i &amp;=F_i[v]-v(t_i),\\
+II_i &amp;=v(t_i)-\sum_jw_{ij}k_{ij}u_j,\\
+III_i &amp;=\sum_jw_{ij}\{k_{ij}u_j-K_{ij}F_j[u]\}.
+\end{aligned}
+\]</span> Hạng I do lấy trung bình đầu ra, II do tích phân số, III do thay hai loại dữ liệu bằng trung bình. Với <span class="math inline">\(g,k\)</span> thuộc <span class="math inline">\(C^2\)</span>, <span class="math inline">\(u,v\)</span> cũng thuộc <span class="math inline">\(C^2\)</span> theo công thức Leibniz.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Nguồn</th>
+<th>Hàng trong</th>
+<th>Hàng biên</th>
+<th>Lý do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>I</td>
+<td><span class="math inline">\(O(h^2)\)</span></td>
+<td><span class="math inline">\(O(h)\)</span></td>
+<td>Mômen thứ nhất</td>
+</tr>
+<tr class="even">
+<td>II</td>
+<td><span class="math inline">\(O(h^2)\)</span></td>
+<td><span class="math inline">\(O(h^2)\)</span></td>
+<td>Nhân Peano trên đoạn kết thúc tại nút</td>
+</tr>
+<tr class="odd">
+<td>III</td>
+<td><span class="math inline">\(O(h^2)\)</span></td>
+<td><span class="math inline">\(O(h)\)</span></td>
+<td>Trọng số của cột ngoại lệ</td>
+</tr>
+</tbody>
+</table>
+<p>Để kiểm tra hàng cuối bảng, viết <span class="math inline">\(k_{ij}u_j-K_{ij}F_j[u]=(k_{ij}-K_{ij})u_j+K_{ij}(u_j-F_j[u])\)</span>. Trong hàng trong, các cột trong có sai lệch <span class="math inline">\(O(h^2)\)</span> đều, tổng trọng số không quá <span class="math inline">\(\ell\)</span>. Cột đầu có sai lệch <span class="math inline">\(O(h)\)</span> nhưng trọng số <span class="math inline">\(h/2\)</span>, cột cuối chưa tham gia. Ở hàng cuối, sai lệch thứ nhất có thể là <span class="math inline">\(O(h)\)</span> trên cả hàng. Hàng đầu có tổng rỗng.</p>
+<div id="exm-residual" class="theorem example">
+<p><span class="theorem-title"><strong>Ví dụ 8.2 (Tính đủ ba hạng trên một hàng)</strong></span> Lấy <span class="math inline">\(u=t\)</span>, <span class="math inline">\(k=\lambda=1\)</span> trên <span class="math inline">\([0,1]\)</span>. Khi đó <span class="math inline">\(g=t-t^2/2\)</span>, <span class="math inline">\(v=t^2/2\)</span>. Với ba nút, tại hàng 2, <span class="math inline">\(v(1/2)=1/8\)</span> và <span class="math inline">\(F_2[v]=7/48\)</span>. Vì thế <span class="math inline">\(I_2=1/48\)</span>. Hình thang tích phân đúng <span class="math inline">\(s\)</span> nên <span class="math inline">\(II_2=0\)</span>. Từ <span class="math inline">\(F_1[u]=1/6\)</span>, <span class="math inline">\(F_2[u]=1/2\)</span>, <span class="math display">\[
+III_2=\tfrac14(0-1/6)+\tfrac14(1/2-1/2)=-1/24 .
+\]</span> Vậy <span class="math inline">\(r_2=-1/48\)</span>. Kiểm tra trực tiếp, <span class="math inline">\((B_hF_hu)_2=1/2-(1/6+1/2)/4=1/3\)</span> và <span class="math inline">\(G_2=1/2-7/48=17/48\)</span>. Chặn bằng tổng trị tuyệt đối sẽ cho <span class="math inline">\(3/48\)</span>. Phép kiểm tra có dấu giúp phát hiện việc đảo chiều phần dư.</p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/figs/ch08_fig05_residual_budget.svg" class="img-fluid figure-img" style="width:92.0%" alt="Ba phần dư có dấu của P3. Các phần cùng dấu xếp chồng, trục dọc chuyển sang logarit ở ngoài vùng gần 0."></p>
+<figcaption>H8.5 · Ba phần dư có dấu của P3. Các phần cùng dấu xếp chồng, trục dọc chuyển sang logarit ở ngoài vùng gần 0.</figcaption>
+</figure>
+</div>
+<p><a href="../assets/figs/ch08_fig05_residual_budget.json">Thông số và kiểm tra H8.5</a></p>
+</section>
+<section id="hội-tụ-và-cận-toàn-đoạn" class="level2" data-number="8.6">
+<h2 data-number="8.6" class="anchored" data-anchor-id="hội-tụ-và-cận-toàn-đoạn"><span class="header-section-number">8.6</span> Hội tụ và cận toàn đoạn</h2>
+<div id="thm-convergence" class="theorem">
+<p><span class="theorem-title"><strong>Định lý 8.2 (Hội tụ với dữ liệu liên tục)</strong></span> Cho <span class="math inline">\(g\in C(I)\)</span>, <span class="math inline">\(k\in C(I^2)\)</span>, <span class="math inline">\(\lambda\)</span> cố định. Hệ có nghiệm duy nhất khi <span class="math inline">\(h\)</span> đủ nhỏ và <span class="math inline">\(u_h\to u\)</span> đều. Nếu <span class="math inline">\(g,k\)</span> Lipschitz thì <span class="math inline">\(\|u-u_h\|_\infty=O(h)\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Chứng minh</em>. </span><strong>Ổn định đều.</strong> Đặt <span class="math inline">\(M=\|k\|_\infty\)</span>. Tính dương và chuẩn hóa cho <span class="math inline">\(|K_{ij}|\le M\)</span>. Với <span class="math inline">\(h\)</span> đủ nhỏ, <span class="math inline">\(q=|\lambda|Mh/2\le1/2\)</span>. Theo <a href="#thm-stability" class="quarto-xref">Định lý&nbsp;<span>8.1</span></a> với <span class="math inline">\(m=n\)</span>, <span class="math display">\[
+\begin{aligned}
+\log\theta&amp;=2\int_0^q\frac{\mathrm dx}{1-x^2}\le\tfrac83 q,\\
+\|B_h^{-1}\|_\infty&amp;\le 2\exp\bigl(\tfrac83(n-1)q\bigr)\\
+=2\exp(4|\lambda|M\ell/3)=C_B .
+\end{aligned}
+\]</span> <strong>Nhất quán.</strong> Đặt <span class="math inline">\(v=V_k u\)</span>. Dùng <span class="math inline">\(u=g+\lambda v\)</span> và <a href="#eq-discrete-system" class="quarto-xref">Công thức&nbsp;<span>8.1</span></a>, <span class="math display">\[
+\begin{aligned}
+\mathbf r_h&amp;=(\mathrm{Id}_n-\lambda M_h)F_hu-F_hg\\
+=\lambda(F_hv-M_h F_hu),\\
+r_i&amp;=\lambda\bigl[F_i[v]-v(t_i)+v(t_i)-(V_{k,h}u)(t_i)\bigr], \\
+|F_i[v]-v(t_i)|&amp;\le m_i^{-1}\int_I A_i(s)|v(s)-v(t_i)|\,\mathrm ds\le\omega_v(h).
+\end{aligned}
+\]</span> Áp dụng <a href="07-operational-matrix.html#thm-kernel" class="quarto-xref">Định lý&nbsp;<span>7.1</span></a>, <span class="math display">\[
+\begin{aligned}
+\|\mathbf r_h\|_\infty&amp;\le|\lambda|[\omega_v(h)+\|V_k-V_{k,h}\|\|u\|_\infty]\\
+&amp;\le|\lambda|\left[\omega_v(h)+\{\ell(\omega_k(h,2h)+\omega_k(h,0))+\tfrac32 Mh\}\|u\|_\infty\right].
+\end{aligned}
+\]</span> Vế phải tiến về 0 vì <span class="math inline">\(k\)</span> liên tục đều và <span class="math inline">\(v\)</span> liên tục theo <a href="06-volterra.html#prp-volterra-compact" class="quarto-xref">Mệnh đề&nbsp;<span>6.2</span></a>.</p>
+<p><strong>Hội tụ.</strong> Từ <span class="math inline">\(B_h(F_hu-\mathbf U_h)=\mathbf r_h\)</span>, <a href="#lem-three-error" class="quarto-xref">Bổ đề&nbsp;<span>8.1</span></a>, <a href="04-f-transform-1d.html#prp-ft-norm" class="quarto-xref">Mệnh đề&nbsp;<span>4.4</span></a> và <a href="04-f-transform-1d.html#prp-ft-limit" class="quarto-xref">Mệnh đề&nbsp;<span>4.13</span></a>, <span class="math display">\[
+\begin{aligned}
+u-u_h&amp;=u-Q_hu+R_h B_h^{-1}\mathbf r_h,\\
+\|u-u_h\|_\infty&amp;\le\omega_u(2h)+C_B\|\mathbf r_h\|_\infty\longrightarrow0 .
+\end{aligned}
+\]</span> <strong>Trường hợp Lipschitz.</strong> Gọi <span class="math inline">\(L_g,L\)</span> là hằng số Lipschitz của <span class="math inline">\(g,k\)</span> theo khoảng cách max. Tách đoạn tích phân như ở <a href="06-volterra.html#prp-volterra-compact" class="quarto-xref">Mệnh đề&nbsp;<span>6.2</span></a> cho <span class="math inline">\(|v(y)-v(x)|\le L_v|y-x|\)</span> với <span class="math inline">\(L_v=(\ell L+M)\|u\|_\infty\)</span>. Do đó <span class="math display">\[
+\begin{aligned}
+\omega_u(2h)&amp;\le2h(L_g+|\lambda|L_v),\qquad \omega_k(h,2h)+\omega_k(h,0)\le3Lh, \\
+\|u-u_h\|_\infty&amp;\le h\bigl[2(L_g+|\lambda|L_v)\\
+&amp;\qquad+C_B|\lambda|\{L_v+(3\ell L+3M/2)\|u\|_\infty\}\bigr].
+\end{aligned}
+\]</span> Hệ số của <span class="math inline">\(h\)</span> độc lập với lưới.</p>
+</div>
+<p><strong>Thử trên hình.</strong> Giữ <span class="math inline">\(k=1\)</span> và so sánh nguồn <span class="math inline">\(t\)</span> với nguồn hằng. Đường đứt nối giá trị phần dư tại nút để dễ đọc. Đường liền là sai số hàm tái tạo trên lưới mịn.</p>
+<p><strong>Dự đoán.</strong> Khi nguồn đổi từ <span class="math inline">\(t\)</span> sang 1, sai lệch nguồn tại đầu trái còn không?</p>
+<div class="lab" data-demo="convergence">
+
+</div>
+<p><strong>Giải thích.</strong> Tách sai lệch của nguồn khỏi sai số do toán tử tích phân.</p>
+<div id="cor-smooth-bound" class="theorem corollary">
+<p><span class="theorem-title"><strong>Hệ quả 8.1 (Hằng số trong cận toàn đoạn)</strong></span> <strong>Cận tường minh.</strong> Với dữ liệu <span class="math inline">\(C^2\)</span>, <span class="math inline">\(q\le1/2\)</span>, đặt <span class="math inline">\(M=\kappa=\|k\|_\infty\)</span>, <span class="math inline">\(D_f=\|f'\|_\infty\)</span>, <span class="math inline">\(H=\|\partial_{ss}(ku)\|_\infty\)</span>, <span class="math inline">\(L_k=\max(\|k_t\|_\infty,\|k_s\|_\infty)\)</span>, với <span class="math inline">\(ku(t,s)=k(t,s)u(s)\)</span>. Nhờ <span class="math inline">\(E|\Delta_i|=h/3\)</span> và <span class="math inline">\(h\le\ell\)</span>, ta có <span class="math display">\[
+|I_i|\le hD_v/3,\quad |II_i|\le h\ell^2H/12,\quad
+|III_i|\le h\ell(2L_k\|u\|_\infty+\kappa D_u)/3.
+\]</span></p>
+<p>Kết hợp các cận này với <a href="#thm-stability" class="quarto-xref">Định lý&nbsp;<span>8.1</span></a> ta có <span class="math display">\[
+\|u-u_h\|_\infty\le h\left[2D_u+C_B|\lambda|
+\left(\frac{D_v}{3}+\frac{\ell^2H}{12}
++\frac{\ell}{3}(2L_k\|u\|_\infty+\kappa D_u)\right)\right].
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Chứng minh</em>. </span>Với <span class="math inline">\(\Delta_i=s-t_i\)</span> dưới mật độ <span class="math inline">\(A_i/m_i\)</span>, <span class="math inline">\(E|\Delta_i|=h/3\)</span> như trong <a href="05-f-transform-2d.html#prp-mixed" class="quarto-xref">Mệnh đề&nbsp;<span>5.4</span></a>. Theo <a href="01-real-analysis.html#thm-lagrange" class="quarto-xref">Định lý&nbsp;<span>1.3</span></a> và <a href="03-approximation.html#thm-trap" class="quarto-xref">Định lý&nbsp;<span>3.2</span></a> trên <span class="math inline">\([a,t_i]\)</span>, <span class="math display">\[
+\begin{aligned}
+|I_i|&amp;\le E|v(t_i+\Delta_i)-v(t_i)|\le D_v E|\Delta_i|=D_v h/3,\\
+|II_i|&amp;\le (t_i-a)h^2 H/12\le h\ell^2 H/12.
+\end{aligned}
+\]</span> Khi <span class="math inline">\(i=1\)</span> thì <span class="math inline">\(II_1=0\)</span>. Với hạng còn lại, theo định lý giá trị trung bình lần lượt theo hai biến, <span class="math display">\[
+\begin{aligned}
+|K_{ij}-k_{ij}|&amp;\le L_k E(|X|+|Y|)=2L_kh/3,\qquad\\
+|F_j[u]-u_j|\le D_u h/3, \\
+k_{ij}u_j-K_{ij}F_j[u]&amp;=(k_{ij}-K_{ij})u_j+K_{ij}(u_j-F_j[u]), \\
+|III_i|&amp;\le\sum_j w_{ij}\left(\frac{2L_kh}{3}\|u\|_\infty+\kappa\frac{D_u h}{3}\right)\\
+&amp;\le\frac{\ell h}{3}(2L_k\|u\|_\infty+\kappa D_u).
+\end{aligned}
+\]</span> Dòng cuối dùng <span class="math inline">\(\sum_jw_{ij}=t_i-a\)</span> và <span class="math inline">\(w_{ij}\ge0\)</span>. Thế ba cận vào <span class="math display">\[
+\|u-u_h\|_\infty\le2D_u h+C_B|\lambda|\max_i(|I_i|+|II_i|+|III_i|)
+\]</span> theo <a href="#lem-three-error" class="quarto-xref">Bổ đề&nbsp;<span>8.1</span></a> với <span class="math inline">\(\mathbf z_h=F_hu\)</span> cho kết quả.</p>
+</div>
+<p>Đối chiếu giả thiết và chuẩn trong Theorem 4 và Corollary 7 của P24. Tách câu hỏi về sự hội tụ khỏi câu hỏi về tốc độ.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/figs/ch08_fig03_error_profile.svg" class="img-fluid figure-img" style="width:92.0%" alt="Với P3, độ lệch so với mẫu đúng và độ lệch so với trung bình đúng có cấu hình khác nhau."></p>
+<figcaption>H8.3 · Với P3, độ lệch so với mẫu đúng và độ lệch so với trung bình đúng có cấu hình khác nhau.</figcaption>
+</figure>
+</div>
+<p><a href="../assets/figs/ch08_fig03_error_profile.json">Thông số và kiểm tra H8.3</a></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/figs/ch08_fig04_convergence.svg" class="img-fluid figure-img" style="width:92.0%" alt="Quan sát thực nghiệm trên P1, P3 và P5. So sánh độ dốc nút trong với hai đầu và lưới mịn trước khi dự đoán bậc."></p>
+<figcaption>H8.4 · Quan sát thực nghiệm trên P1, P3 và P5. So sánh độ dốc nút trong với hai đầu và lưới mịn trước khi dự đoán bậc.</figcaption>
+</figure>
+</div>
+<p><a href="../assets/figs/ch08_fig04_convergence.json">Thông số và kiểm tra H8.4</a></p>
+</section>
+<section id="bài-tập-nghiên-cứu" class="level2" data-number="8.7">
+<h2 data-number="8.7" class="anchored" data-anchor-id="bài-tập-nghiên-cứu"><span class="header-section-number">8.7</span> Bài tập nghiên cứu</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Bài</th>
+<th>Câu hỏi</th>
+<th>Một gợi ý</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R1</td>
+<td>Có chứng minh được bậc hai ở nút trong cho dữ liệu trơn?</td>
+<td>So hệ với vectơ mẫu đúng, dùng T1, T4, T5 và khai triển <span class="math inline">\(K_{ij}\)</span>.</td>
+</tr>
+<tr class="even">
+<td>R2</td>
+<td>Tìm dữ liệu trơn cho sai số bên trái đúng bằng <span class="math inline">\(h/3\)</span>.</td>
+<td>Dùng mômen biên và quan hệ <span class="math inline">\(u(a)=g(a)\)</span>.</td>
+</tr>
+<tr class="odd">
+<td>R3</td>
+<td>Điều gì đổi khi dùng đủ hai sườn thay cho nửa giá?</td>
+<td>Áp dụng T3 cho từng trục rồi tính lại mômen.</td>
+</tr>
+<tr class="even">
+<td>R4</td>
+<td>Tìm bậc của <span class="math inline">\(u^*=g+\lambda V_ku_h\)</span> trên toàn đoạn.</td>
+<td>Tách hai ô ngoài khi tích phân sai số nội suy, dùng T1, T4.</td>
+</tr>
+<tr class="odd">
+<td>R5</td>
+<td>Có thể sửa hai thành phần cuối và đầu mà không giải lại hệ không?</td>
+<td>Xét <span class="math inline">\(g'(a)\)</span> và <span class="math inline">\(\Theta(b)\)</span> từ Leibniz.</td>
+</tr>
+</tbody>
+</table>
+<p>Ghi dự đoán, giả thiết và vướng mắc của bạn theo mẫu ở Phụ lục D trước khi mở thư mục nghiên cứu.</p>
+</section>
+<section id="bài-tập-cuối-chương" class="level2" data-number="8.8">
+<h2 data-number="8.8" class="anchored" data-anchor-id="bài-tập-cuối-chương"><span class="header-section-number">8.8</span> Bài tập cuối chương</h2>
+<section id="củng-cố-và-đọc-bài-báo" class="level3">
+<h3 class="anchored" data-anchor-id="củng-cố-và-đọc-bài-báo">Củng cố và đọc bài báo</h3>
+<ol type="1">
+<li><p>Kiểm tra khả nghịch với <span class="math inline">\(k=1,n=3,\lambda=4\)</span> trên đoạn đơn vị.</p></li>
+<li><p>Giải <span class="math inline">\(B_h\mathbf U=\mathbf1\)</span> trên <span class="math inline">\([0,1]\)</span> cho <span class="math inline">\(k=\lambda=1\)</span>, rồi so với trường hợp ba nút.</p></li>
+<li><p>Đối chiếu (44)–(48), (51)–(53) của P24. Phép trừ nào dẫn tới <span class="math inline">\(\mathbf U_h-F_hu\)</span>?</p></li>
+<li><p>Viết hàng 1 của <span class="math inline">\(B_h\)</span> và tìm <span class="math inline">\(U_1\)</span>.</p></li>
+<li><p>Tìm điều kiện đủ theo <span class="math inline">\(n\)</span> để <span class="math inline">\(q&lt;1\)</span> khi <span class="math inline">\(\ell=1\)</span>, <span class="math inline">\(|\lambda|=3\)</span>, <span class="math inline">\(\kappa=2\)</span>.</p></li>
+<li><p>Hệ tam giác có đường chéo <span class="math inline">\(1,-1/2,2\)</span> có khả nghịch không?</p></li>
+<li><p>Đếm số tích trong ba hàng đầu khi dùng thuật toán tổng quát.</p></li>
+<li><p>Chứng minh nghịch đảo của ma trận tam giác dưới khả nghịch cũng tam giác dưới.</p></li>
+<li><p><strong>Tự dẫn xuất.</strong> Giải <span class="math inline">\((1-q)y_i=1+2q\sum_{j&lt;i}y_j\)</span> khi <span class="math inline">\(0\le q&lt;1\)</span>.</p></li>
+<li><p>Với <span class="math inline">\(q=1/3,m=4\)</span>, tính cận T4.</p></li>
+<li><p>Kiểm tra ba thành phần phần dư khi <span class="math inline">\(k=u=1\)</span> trên <span class="math inline">\([0,1]\)</span>.</p></li>
+<li><p>Nhiễu <span class="math inline">\(\delta\)</span> ở <span class="math inline">\(G_n\)</span> làm thay đổi các thành phần nào?</p></li>
+<li><p>Tìm hệ có phần dư về 0 nhưng sai số nghiệm bằng 1.</p></li>
+<li><p>Khi <span class="math inline">\(\lambda=0\)</span>, giải hệ và giải thích phần sai số còn lại.</p></li>
+</ol>
+<p><a href="../appendices/solutions.html#he-roi-rac">Đối chiếu bài 1–14</a></p>
+</section>
+<section id="luyen-08" class="level3">
+<h3 class="anchored" data-anchor-id="luyen-08">Thế tiến và truy tìm sai số</h3>
+<ol start="15" type="1">
+<li><strong>Thế tiến.</strong> Ba nút trên đoạn đơn vị, <span class="math inline">\(k=1,\lambda=-1,g=t\)</span>. Tính toàn bộ <span class="math inline">\(\mathbf U_h\)</span> và <span class="math inline">\(u_h(3/4)\)</span>.</li>
+<li><strong>Khối đầu.</strong> Trong bài trên, chỉ tăng <span class="math inline">\(G_3\)</span> thêm <span class="math inline">\(0{,}01\)</span>. Tính ảnh hưởng tại <span class="math inline">\(1/4,3/4,1\)</span>.</li>
+<li><strong>Ngân sách sai số.</strong> Cho sai số tái tạo <span class="math inline">\(0{,}001\)</span>, chuẩn phần dư <span class="math inline">\(0{,}0003\)</span>, <span class="math inline">\(\|R_h\|=1\)</span> và <span class="math inline">\(\|B_h^{-1}\|\le6\)</span>. Có bảo đảm sai số dưới <span class="math inline">\(0{,}002\)</span> không?</li>
+<li><strong>Tách phần dư.</strong> Trong ví dụ <span class="math inline">\(u=t,k=\lambda=1,n=3\)</span>, tính cả ba hạng ở hàng cuối.</li>
+<li><strong>Hệ gần suy biến.</strong> Lấy <span class="math inline">\(n=3,k=1,\lambda=3{,}96\)</span>. Nếu chỉ <span class="math inline">\(G_2\)</span> tăng <span class="math inline">\(10^{-4}\)</span> thì <span class="math inline">\(U_2,U_3\)</span> tăng bao nhiêu?</li>
+</ol>
+<p><a href="../appendices/solutions.html#loi-08">Đối chiếu bài 15–19</a></p>
+
+
+<div id="refs" class="references csl-bib-body" data-entry-spacing="1" role="list" style="display: none">
+<div id="ref-perfilieva2024volterra" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">I. Perfilieva, S. Ziari, R. Nuraei, và T. M. T. Pham. <span>F-transform</span> utility in the operational-matrix approach to the <span>Volterra</span> integral equation. <em>Fuzzy Sets and Systems</em>, <strong>475</strong>, 2024, 108764. <a href="https://doi.org/10.1016/j.fss.2023.108764">https://doi.org/10.1016/j.fss.2023.108764</a>.</div>
+</div>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/07-operational-matrix.html" class="pagination-link" aria-label="Ma trận toán tử Volterra">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Ma trận toán tử Volterra</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/09-complexity.html" class="pagination-link" aria-label="Cầu phương, lập trình và độ phức tạp">
+        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Cầu phương, lập trình và độ phức tạp</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<script src="../assets/data.js" defer=""></script>
+<script src="../assets/lab.js" defer=""></script>
+<script src="../assets/demos.js" defer=""></script>
+<script src="../assets/surfaces.js" defer=""></script>
+
+
+
+
+</body></html>

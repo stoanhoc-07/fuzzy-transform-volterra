@@ -1,0 +1,52 @@
+{
+  "script": "ch04_fig01_averaging_vs_sampling.py",
+  "date": "2026-12-21",
+  "params": {
+    "quick": false,
+    "seed": 12345,
+    "N_default": [
+      10,
+      20,
+      40,
+      80,
+      160,
+      320,
+      640
+    ],
+    "figure": "4.1"
+  },
+  "checks": [
+    [
+      "RMS mẫu",
+      0.003705045998567469,
+      0.05,
+      true
+    ],
+    [
+      "Giảm RMS",
+      2.992138458747138e-06,
+      0.0008333333333333335,
+      true
+    ],
+    [
+      "RMS mẫu",
+      8.694697923417039e-06,
+      0.05,
+      true
+    ],
+    [
+      "Giảm RMS",
+      4.7162563051251836e-05,
+      0.013333333333333336,
+      true
+    ]
+  ],
+  "versions": {
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2",
+    "scipy": "1.18.1"
+  },
+  "files": [
+    "ch04_fig01_averaging_vs_sampling.svg"
+  ]
+}

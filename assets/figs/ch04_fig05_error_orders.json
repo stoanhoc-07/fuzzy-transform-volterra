@@ -1,0 +1,40 @@
+{
+  "script": "ch04_fig05_error_orders.py",
+  "date": "2026-12-21",
+  "params": {
+    "quick": false,
+    "seed": 12345,
+    "N_default": [
+      10,
+      20,
+      40,
+      80,
+      160,
+      320,
+      640
+    ],
+    "figure": "4.5"
+  },
+  "checks": [
+    [
+      "Bậc",
+      0.003380514510543886,
+      0.1,
+      true
+    ],
+    [
+      "Miền trong",
+      -3.2363952457456656e-09,
+      1e-12,
+      true
+    ]
+  ],
+  "versions": {
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2",
+    "scipy": "1.18.1"
+  },
+  "files": [
+    "ch04_fig05_error_orders.svg"
+  ]
+}
